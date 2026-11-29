@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-        "prebuild": "npm run cards",
+    "prebuild": "npm run cards",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
