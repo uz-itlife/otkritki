@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Открытки
 
-## Getting Started
+Новогодние открытки в стиле советской почты для Узбекистана и Каракалпакстана. Сайт: https://otkritki.vercel.app
 
-First, run the development server:
+Человек выбирает картинку, пишет поздравление и получает лицевую сторону, оборот с рукописным текстом, маркой и штемпелем, 3D-переворот, видео, файлы PNG/JPG/PDF и ссылку на открытку. Всё бесплатно, картинки не генерируются нейросетью.
+
+Языки сайта: русский, узбекский (кириллица и латиница), каракалпакский (кириллица и латиница). Все тексты интерфейса лежат в `src/i18n/` (`ru.ts`, `uzc.ts`, `uzl.ts`, `kaac.ts`, `kaal.ts`). Новый текст добавляется во все пять файлов.
+
+## Как запустить
+
+Нужен Node.js 20 или новее.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # заполнить UNLOCK_SECRET любой строкой от 16 символов
+npm run cards                # собрать картинки в public/cards
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Другие команды:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Команда | Что делает |
+|---|---|
+| `npm run lint` | проверка кода ESLint |
+| `npm test` | тесты (vitest, папка `tests/`) |
+| `npm run build` | сборка для продакшена, перед ней сама запускается `npm run cards` |
+| `npm start` | запуск собранного сайта |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Секреты хранятся только в `.env.local` и в настройках Vercel. В git попадает только `.env.example` без значений.
 
-## Learn More
+## Как добавить картинку
 
-To learn more about Next.js, take a look at the following resources:
+1. Положите файл (`.jpg`, `.jpeg`, `.png` или `.webp`) в папку набора:
+   - `cards/soviet/` — «Советские»;
+   - `cards/modern/` — «Современные»;
+   - `cards/y2027/` — «2027».
+2. Добавьте запись в `cards/cards.json` в список своего набора:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```json
+   { "file": "31.jpg", "name": "Ёлка и снегирь", "text": false }
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   - `name` — название, которое видно на сайте;
+   - `text` — `true`, если на картинке уже есть надпись вроде «С Новым годом!». Тогда редактор при выборе этой картинки очищает поле «Надпись», чтобы надписи не наложились.
 
-## Deploy on Vercel
+   Если файла нет в `cards.json`, он всё равно попадёт на сайт, но с именем файла вместо названия. Порядок картинок на сайте такой же, как в `cards.json`.
+3. Проверьте локально: `npm run cards`, затем `npm run dev`.
+4. Закоммитьте файл и `cards/cards.json`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Папку `public/cards/` руками не трогайте: её создаёт `npm run cards` (уменьшает картинки до 1600 px, делает превью 400 px и `cards.json` для сайта). В git она не хранится.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Картинки для `cards/` выбирает владелец сайта.
+
+## Как работает деплой на Vercel
+
+Проект подключён к Vercel через GitHub (`uz-itlife/otkritki`).
+
+- Пуш в любую ветку, кроме `main`, создаёт preview-сборку со своей ссылкой. Её видно в Vercel и в pull request. Preview открывается только после входа в Vercel.
+- Пуш или слияние в `main` сразу обновляет основной сайт https://otkritki.vercel.app. Поэтому в `main` попадает только проверенное.
+- При каждой сборке Vercel запускает `npm run build`, а перед ней `npm run cards`, так что картинки собираются из `cards/` заново.
+- Переменные окружения (`UNLOCK_SECRET` и другие из `.env.example`) задаются в Vercel: Project Settings → Environment Variables.
+
+Перед коммитом: `npm run lint`, `npm test`, `npm run build`.
+
+## Ссылка на открытку
+
+Открытка целиком хранится в адресе после `#`: `https://otkritki.vercel.app/c#1....`. Часть после `#` браузер не отправляет на сервер, поэтому сервер не видит поздравлений. Своя загруженная картинка в ссылку не попадает: у получателя вместо неё будет нарисованная сцена. Код: `src/lib/share.ts`, страница `src/app/c/`.
