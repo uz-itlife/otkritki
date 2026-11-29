@@ -1,0 +1,422 @@
+{
+ "soviet": [
+  {
+   "id": "soviet/1",
+   "name": "1",
+   "text": false,
+   "w": 818,
+   "h": 1024,
+   "src": "/cards/soviet/1.jpg",
+   "thumb": "/cards/soviet/1.thumb.jpg"
+  },
+  {
+   "id": "soviet/2",
+   "name": "2",
+   "text": false,
+   "w": 736,
+   "h": 920,
+   "src": "/cards/soviet/2.jpg",
+   "thumb": "/cards/soviet/2.thumb.jpg"
+  },
+  {
+   "id": "soviet/3",
+   "name": "3",
+   "text": false,
+   "w": 709,
+   "h": 1000,
+   "src": "/cards/soviet/3.jpg",
+   "thumb": "/cards/soviet/3.thumb.jpg"
+  },
+  {
+   "id": "soviet/4",
+   "name": "4",
+   "text": false,
+   "w": 716,
+   "h": 1000,
+   "src": "/cards/soviet/4.jpg",
+   "thumb": "/cards/soviet/4.thumb.jpg"
+  },
+  {
+   "id": "soviet/5",
+   "name": "5",
+   "text": false,
+   "w": 736,
+   "h": 736,
+   "src": "/cards/soviet/5.jpg",
+   "thumb": "/cards/soviet/5.thumb.jpg"
+  },
+  {
+   "id": "soviet/6",
+   "name": "6",
+   "text": false,
+   "w": 1600,
+   "h": 1122,
+   "src": "/cards/soviet/6.jpg",
+   "thumb": "/cards/soviet/6.thumb.jpg"
+  },
+  {
+   "id": "soviet/7",
+   "name": "7",
+   "text": false,
+   "w": 739,
+   "h": 1000,
+   "src": "/cards/soviet/7.jpg",
+   "thumb": "/cards/soviet/7.thumb.jpg"
+  },
+  {
+   "id": "soviet/13",
+   "name": "13",
+   "text": false,
+   "w": 736,
+   "h": 973,
+   "src": "/cards/soviet/13.jpg",
+   "thumb": "/cards/soviet/13.thumb.jpg"
+  },
+  {
+   "id": "soviet/14",
+   "name": "14",
+   "text": false,
+   "w": 593,
+   "h": 857,
+   "src": "/cards/soviet/14.jpg",
+   "thumb": "/cards/soviet/14.thumb.jpg"
+  },
+  {
+   "id": "soviet/15",
+   "name": "15",
+   "text": false,
+   "w": 1024,
+   "h": 727,
+   "src": "/cards/soviet/15.jpg",
+   "thumb": "/cards/soviet/15.thumb.jpg"
+  },
+  {
+   "id": "soviet/16",
+   "name": "16",
+   "text": false,
+   "w": 760,
+   "h": 1082,
+   "src": "/cards/soviet/16.jpg",
+   "thumb": "/cards/soviet/16.thumb.jpg"
+  },
+  {
+   "id": "soviet/17",
+   "name": "17",
+   "text": false,
+   "w": 760,
+   "h": 1093,
+   "src": "/cards/soviet/17.jpg",
+   "thumb": "/cards/soviet/17.thumb.jpg"
+  },
+  {
+   "id": "soviet/18",
+   "name": "18",
+   "text": false,
+   "w": 760,
+   "h": 515,
+   "src": "/cards/soviet/18.jpg",
+   "thumb": "/cards/soviet/18.thumb.jpg"
+  },
+  {
+   "id": "soviet/19",
+   "name": "19",
+   "text": false,
+   "w": 760,
+   "h": 570,
+   "src": "/cards/soviet/19.jpg",
+   "thumb": "/cards/soviet/19.thumb.jpg"
+  },
+  {
+   "id": "soviet/25",
+   "name": "25",
+   "text": false,
+   "w": 736,
+   "h": 1308,
+   "src": "/cards/soviet/25.jpg",
+   "thumb": "/cards/soviet/25.thumb.jpg"
+  },
+  {
+   "id": "soviet/26",
+   "name": "26",
+   "text": false,
+   "w": 829,
+   "h": 1200,
+   "src": "/cards/soviet/26.jpg",
+   "thumb": "/cards/soviet/26.thumb.jpg"
+  },
+  {
+   "id": "soviet/27",
+   "name": "27",
+   "text": false,
+   "w": 1146,
+   "h": 1600,
+   "src": "/cards/soviet/27.jpg",
+   "thumb": "/cards/soviet/27.thumb.jpg"
+  },
+  {
+   "id": "soviet/28",
+   "name": "28",
+   "text": false,
+   "w": 612,
+   "h": 854,
+   "src": "/cards/soviet/28.jpg",
+   "thumb": "/cards/soviet/28.thumb.jpg"
+  },
+  {
+   "id": "soviet/29",
+   "name": "29",
+   "text": false,
+   "w": 624,
+   "h": 830,
+   "src": "/cards/soviet/29.jpg",
+   "thumb": "/cards/soviet/29.thumb.jpg"
+  },
+  {
+   "id": "soviet/30",
+   "name": "30",
+   "text": false,
+   "w": 1134,
+   "h": 1600,
+   "src": "/cards/soviet/30.jpg",
+   "thumb": "/cards/soviet/30.thumb.jpg"
+  },
+  {
+   "id": "soviet/31",
+   "name": "31",
+   "text": false,
+   "w": 709,
+   "h": 1000,
+   "src": "/cards/soviet/31.jpg",
+   "thumb": "/cards/soviet/31.thumb.jpg"
+  }
+ ],
+ "modern": [
+  {
+   "id": "modern/3fe7c7dfea3ac1326b12ebe6e61c17c1",
+   "name": "3fe7c7dfea3ac1326b12ebe6e61c17c1",
+   "text": false,
+   "w": 576,
+   "h": 1024,
+   "src": "/cards/modern/3fe7c7dfea3ac1326b12ebe6e61c17c1.jpg",
+   "thumb": "/cards/modern/3fe7c7dfea3ac1326b12ebe6e61c17c1.thumb.jpg"
+  },
+  {
+   "id": "modern/4eb0b9fdf16635acccbcc47a07928b20",
+   "name": "4eb0b9fdf16635acccbcc47a07928b20",
+   "text": false,
+   "w": 683,
+   "h": 1024,
+   "src": "/cards/modern/4eb0b9fdf16635acccbcc47a07928b20.jpg",
+   "thumb": "/cards/modern/4eb0b9fdf16635acccbcc47a07928b20.thumb.jpg"
+  },
+  {
+   "id": "modern/8c8ec07ecf23304f52e03b93bc1ce57d",
+   "name": "8c8ec07ecf23304f52e03b93bc1ce57d",
+   "text": false,
+   "w": 900,
+   "h": 1600,
+   "src": "/cards/modern/8c8ec07ecf23304f52e03b93bc1ce57d.jpg",
+   "thumb": "/cards/modern/8c8ec07ecf23304f52e03b93bc1ce57d.thumb.jpg"
+  },
+  {
+   "id": "modern/66fbdfe6b0938c39b076c1af90930140",
+   "name": "66fbdfe6b0938c39b076c1af90930140",
+   "text": false,
+   "w": 1200,
+   "h": 1200,
+   "src": "/cards/modern/66fbdfe6b0938c39b076c1af90930140.jpg",
+   "thumb": "/cards/modern/66fbdfe6b0938c39b076c1af90930140.thumb.jpg"
+  },
+  {
+   "id": "modern/112b7231b7b64e7dd4c46fe2f117eb4a",
+   "name": "112b7231b7b64e7dd4c46fe2f117eb4a",
+   "text": false,
+   "w": 474,
+   "h": 630,
+   "src": "/cards/modern/112b7231b7b64e7dd4c46fe2f117eb4a.jpg",
+   "thumb": "/cards/modern/112b7231b7b64e7dd4c46fe2f117eb4a.thumb.jpg"
+  },
+  {
+   "id": "modern/bc4c3cc90cc3d26d3955eb544035d75d",
+   "name": "bc4c3cc90cc3d26d3955eb544035d75d",
+   "text": false,
+   "w": 792,
+   "h": 1000,
+   "src": "/cards/modern/bc4c3cc90cc3d26d3955eb544035d75d.jpg",
+   "thumb": "/cards/modern/bc4c3cc90cc3d26d3955eb544035d75d.thumb.jpg"
+  },
+  {
+   "id": "modern/c794a965c0288ca62d6ab636b28b5ec9",
+   "name": "c794a965c0288ca62d6ab636b28b5ec9",
+   "text": false,
+   "w": 724,
+   "h": 1000,
+   "src": "/cards/modern/c794a965c0288ca62d6ab636b28b5ec9.jpg",
+   "thumb": "/cards/modern/c794a965c0288ca62d6ab636b28b5ec9.thumb.jpg"
+  },
+  {
+   "id": "modern/d65caf4f70f4da367e9af8bd7b135e52",
+   "name": "d65caf4f70f4da367e9af8bd7b135e52",
+   "text": false,
+   "w": 836,
+   "h": 1190,
+   "src": "/cards/modern/d65caf4f70f4da367e9af8bd7b135e52.jpg",
+   "thumb": "/cards/modern/d65caf4f70f4da367e9af8bd7b135e52.thumb.jpg"
+  },
+  {
+   "id": "modern/dc9741b0ca8f992b57a8c9d46b1622d5",
+   "name": "dc9741b0ca8f992b57a8c9d46b1622d5",
+   "text": false,
+   "w": 896,
+   "h": 1152,
+   "src": "/cards/modern/dc9741b0ca8f992b57a8c9d46b1622d5.jpg",
+   "thumb": "/cards/modern/dc9741b0ca8f992b57a8c9d46b1622d5.thumb.jpg"
+  },
+  {
+   "id": "modern/e36a14a9d05131ca644f14ee44386183",
+   "name": "e36a14a9d05131ca644f14ee44386183",
+   "text": false,
+   "w": 1280,
+   "h": 1600,
+   "src": "/cards/modern/e36a14a9d05131ca644f14ee44386183.jpg",
+   "thumb": "/cards/modern/e36a14a9d05131ca644f14ee44386183.thumb.jpg"
+  }
+ ],
+ "y2027": [
+  {
+   "id": "y2027/0a33841438dae7b9ebd5fdab0dd1ece7",
+   "name": "0a33841438dae7b9ebd5fdab0dd1ece7",
+   "text": false,
+   "w": 720,
+   "h": 1280,
+   "src": "/cards/y2027/0a33841438dae7b9ebd5fdab0dd1ece7.jpg",
+   "thumb": "/cards/y2027/0a33841438dae7b9ebd5fdab0dd1ece7.thumb.jpg"
+  },
+  {
+   "id": "y2027/2e7cf23797b84e261ef074607a666ea2",
+   "name": "2e7cf23797b84e261ef074607a666ea2",
+   "text": false,
+   "w": 896,
+   "h": 1152,
+   "src": "/cards/y2027/2e7cf23797b84e261ef074607a666ea2.jpg",
+   "thumb": "/cards/y2027/2e7cf23797b84e261ef074607a666ea2.thumb.jpg"
+  },
+  {
+   "id": "y2027/4d5400540fd6cf0b9b3a9bd1cddfb7a2",
+   "name": "4d5400540fd6cf0b9b3a9bd1cddfb7a2",
+   "text": false,
+   "w": 736,
+   "h": 1288,
+   "src": "/cards/y2027/4d5400540fd6cf0b9b3a9bd1cddfb7a2.jpg",
+   "thumb": "/cards/y2027/4d5400540fd6cf0b9b3a9bd1cddfb7a2.thumb.jpg"
+  },
+  {
+   "id": "y2027/7fe6768d938150b295d21b2d9358ff42",
+   "name": "7fe6768d938150b295d21b2d9358ff42",
+   "text": false,
+   "w": 927,
+   "h": 1600,
+   "src": "/cards/y2027/7fe6768d938150b295d21b2d9358ff42.jpg",
+   "thumb": "/cards/y2027/7fe6768d938150b295d21b2d9358ff42.thumb.jpg"
+  },
+  {
+   "id": "y2027/23d5bb0e3774f3298bdef0b75c43ec23",
+   "name": "23d5bb0e3774f3298bdef0b75c43ec23",
+   "text": false,
+   "w": 736,
+   "h": 1104,
+   "src": "/cards/y2027/23d5bb0e3774f3298bdef0b75c43ec23.jpg",
+   "thumb": "/cards/y2027/23d5bb0e3774f3298bdef0b75c43ec23.thumb.jpg"
+  },
+  {
+   "id": "y2027/14226dd84916c944b39b28fadcd4b188",
+   "name": "14226dd84916c944b39b28fadcd4b188",
+   "text": false,
+   "w": 736,
+   "h": 736,
+   "src": "/cards/y2027/14226dd84916c944b39b28fadcd4b188.jpg",
+   "thumb": "/cards/y2027/14226dd84916c944b39b28fadcd4b188.thumb.jpg"
+  },
+  {
+   "id": "y2027/0412172dcc17a83019186e673c40686e",
+   "name": "0412172dcc17a83019186e673c40686e",
+   "text": false,
+   "w": 736,
+   "h": 1104,
+   "src": "/cards/y2027/0412172dcc17a83019186e673c40686e.jpg",
+   "thumb": "/cards/y2027/0412172dcc17a83019186e673c40686e.thumb.jpg"
+  },
+  {
+   "id": "y2027/694566dde606625ef9ae70565eeb7d9d",
+   "name": "694566dde606625ef9ae70565eeb7d9d",
+   "text": false,
+   "w": 474,
+   "h": 843,
+   "src": "/cards/y2027/694566dde606625ef9ae70565eeb7d9d.jpg",
+   "thumb": "/cards/y2027/694566dde606625ef9ae70565eeb7d9d.thumb.jpg"
+  },
+  {
+   "id": "y2027/ad1c7934ce090bf6b94a3cb137f47b37",
+   "name": "ad1c7934ce090bf6b94a3cb137f47b37",
+   "text": false,
+   "w": 474,
+   "h": 1053,
+   "src": "/cards/y2027/ad1c7934ce090bf6b94a3cb137f47b37.jpg",
+   "thumb": "/cards/y2027/ad1c7934ce090bf6b94a3cb137f47b37.thumb.jpg"
+  },
+  {
+   "id": "y2027/af5b101125466b165ee098bdd3fde60e",
+   "name": "af5b101125466b165ee098bdd3fde60e",
+   "text": false,
+   "w": 1024,
+   "h": 1024,
+   "src": "/cards/y2027/af5b101125466b165ee098bdd3fde60e.jpg",
+   "thumb": "/cards/y2027/af5b101125466b165ee098bdd3fde60e.thumb.jpg"
+  },
+  {
+   "id": "y2027/cb8ed85d0cf1d130b3066db58fdd3926",
+   "name": "cb8ed85d0cf1d130b3066db58fdd3926",
+   "text": false,
+   "w": 736,
+   "h": 981,
+   "src": "/cards/y2027/cb8ed85d0cf1d130b3066db58fdd3926.jpg",
+   "thumb": "/cards/y2027/cb8ed85d0cf1d130b3066db58fdd3926.thumb.jpg"
+  },
+  {
+   "id": "y2027/f5f2bef08c8fb1e8b0bb7119c8732830",
+   "name": "f5f2bef08c8fb1e8b0bb7119c8732830",
+   "text": false,
+   "w": 1332,
+   "h": 850,
+   "src": "/cards/y2027/f5f2bef08c8fb1e8b0bb7119c8732830.jpg",
+   "thumb": "/cards/y2027/f5f2bef08c8fb1e8b0bb7119c8732830.thumb.jpg"
+  },
+  {
+   "id": "y2027/maxresdefault",
+   "name": "maxresdefault",
+   "text": false,
+   "w": 1280,
+   "h": 720,
+   "src": "/cards/y2027/maxresdefault.jpg",
+   "thumb": "/cards/y2027/maxresdefault.thumb.jpg"
+  },
+  {
+   "id": "y2027/o43ynubcbae9lmt3d4z41bgk1if35agj",
+   "name": "o43ynubcbae9lmt3d4z41bgk1if35agj",
+   "text": false,
+   "w": 682,
+   "h": 1000,
+   "src": "/cards/y2027/o43ynubcbae9lmt3d4z41bgk1if35agj.jpg",
+   "thumb": "/cards/y2027/o43ynubcbae9lmt3d4z41bgk1if35agj.thumb.jpg"
+  },
+  {
+   "id": "y2027/pngtree-2027-new-year-s-eve-digital-countdown-picture-image_16505081",
+   "name": "pngtree-2027-new-year-s-eve-digital-countdown-picture-image_16505081",
+   "text": false,
+   "w": 1200,
+   "h": 600,
+   "src": "/cards/y2027/pngtree-2027-new-year-s-eve-digital-countdown-picture-image_16505081.jpg",
+   "thumb": "/cards/y2027/pngtree-2027-new-year-s-eve-digital-countdown-picture-image_16505081.thumb.jpg"
+  }
+ ]
+}
