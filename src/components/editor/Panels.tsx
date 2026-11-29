@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { render, type CardState } from "@/engine/postcard";
 import { canRecord, recordFlip } from "@/lib/video";
 import { exportFiles, saveBlob, type Format, type PdfKind } from "@/lib/download";
+import { encodeCard } from "@/lib/share";
 import { useT } from "@/i18n";
 import { Sel, type Patch } from "./controls";
 
@@ -41,6 +42,51 @@ export function VideoPanel({ s, img }: { s: CardState; img: Img }) {
         <span className="note" aria-live="polite">{status}</span>
       </div>
       {video && <video src={video.url} controls playsInline loop autoPlay muted />}
+    </div>
+  );
+}
+
+/** The whole card goes into the link's #hash; an uploaded picture can't, so it falls back to the drawn scene. */
+export function SharePanel({ s }: { s: CardState }) {
+  const SH = useT().editor.share;
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState("");
+  const [link, setLink] = useState<string | null>(null);
+  const own = s.src === "own";
+
+  const share = async () => {
+    setBusy(true);
+    setLink(null);
+    try {
+      const st: CardState = own ? { ...s, src: "scene", picCat: "drawn" } : s;
+      const url = `${location.origin}/c#${await encodeCard(st)}`;
+      try {
+        await navigator.clipboard.writeText(url);
+        setStatus(SH.copied);
+      } catch {
+        setLink(url);
+        setStatus(SH.manual);
+      }
+    } catch {
+      setStatus(SH.failed);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="panel">
+      <h2>{SH.title}</h2>
+      <p className="note">{SH.note}</p>
+      {own && <p className="note warn">{SH.ownWarn}</p>}
+      <div className="acts">
+        <button type="button" className="btn solid" disabled={busy} onClick={share}>{SH.get}</button>
+        <span className="note" aria-live="polite">{status}</span>
+      </div>
+      {link && (
+        <input type="text" readOnly value={link} aria-label={SH.field} autoFocus
+          onFocus={(e) => e.currentTarget.select()} />
+      )}
     </div>
   );
 }

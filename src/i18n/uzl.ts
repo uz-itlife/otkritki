@@ -129,5 +129,22 @@ export const uzl: Dict = {
       done: (fmt: string) => `Tayyor: ${fmt.toUpperCase()}. Fayl yuklanmalarda ko‘rinmasa, rasmni uzoq bosib saqlang.`,
       failed: (msg: string) => `Bo‘lmadi: ${msg}`,
     },
+    share: {
+      title: "Tabriknoma havolasi",
+      note: "Tabriknoma to‘liq havolaning ichida saqlanadi. Uni Telegram yoki WhatsApp orqali yuboring: oluvchi tabriknomani ko‘radi va uni ag‘dara oladi.",
+      get: "Havolani olish",
+      copied: "Havola nusxalandi. Uni xabarga qo‘ying.",
+      manual: "Nusxalab bo‘lmadi. Havolani belgilab, o‘zingiz nusxalang.",
+      failed: "Havolani yig‘ib bo‘lmadi.",
+      ownWarn: "O‘z rasmingiz havolaga kirmaydi: oluvchi uning o‘rniga chizilgan manzarani ko‘radi.",
+      field: "Tabriknoma havolasi",
+    },
+  },
+  shared: {
+    pageTitle: "Sizga tabriknoma",
+    title: "Sizga tabriknoma!",
+    loading: "Tabriknoma ochilmoqda…",
+    broken: "Havola buzilgan yoki to‘liq emas. Uni qaytadan to‘liq yuborishlarini so‘rang.",
+    make: "O‘z tabriknomangizni yarating",
   },
 };

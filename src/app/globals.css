@@ -82,5 +82,7 @@ hr{border:0;border-top:1px solid var(--line);margin:2px 0}
 .panel .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .panel video{width:100%;border-radius:8px;background:#000}
 .note{font-size:13px;color:var(--muted);margin:0}
+.note.warn{color:var(--red)}
+.desk.shared{min-height:50vh;align-content:center}
 .loading{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.flip-inner{transition:none}}

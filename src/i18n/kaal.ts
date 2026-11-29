@@ -129,5 +129,22 @@ export const kaal: Dict = {
       done: (fmt: string) => `Tayın: ${fmt.toUpperCase()}. Fayl júklewlerde kórinbese, súwretti uzaq basıp saqlań.`,
       failed: (msg: string) => `Bolmadı: ${msg}`,
     },
+    share: {
+      title: "Ashıqxat siltemesi",
+      note: "Ashıqxat tolıǵı menen siltemeniń ishinde saqlanadı. Onı Telegram yamasa WhatsApp arqalı jiberiń: alıwshı ashıqxattı kóredi hám onı awdara aladı.",
+      get: "Silteme alıw",
+      copied: "Silteme kóshirildi. Onı xabarǵa qoyıń.",
+      manual: "Kóshirip bolmadı. Siltemeni belgilep, ózińiz kóshiriń.",
+      failed: "Siltemeni jıynap bolmadı.",
+      ownWarn: "Óz súwretińiz siltemege kirmeydi: alıwshı onıń ornına sızılǵan kórinisti kóredi.",
+      field: "Ashıqxat siltemesi",
+    },
+  },
+  shared: {
+    pageTitle: "Sizge ashıqxat",
+    title: "Sizge ashıqxat!",
+    loading: "Ashıqxat ashılmaqta…",
+    broken: "Silteme buzılǵan yamasa tolıq emes. Onı qaytadan tolıq jiberiwin sorań.",
+    make: "Óz ashıqxatıńızdı jasań",
   },
 };

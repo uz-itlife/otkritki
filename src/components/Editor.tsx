@@ -8,7 +8,7 @@ import { useFontsReady } from "@/hooks/useFontsReady";
 import { LangSwitch, useT } from "@/i18n";
 import { EditorForm } from "./editor/Form";
 import { Preview } from "./editor/Preview";
-import { DownloadPanel, VideoPanel } from "./editor/Panels";
+import { DownloadPanel, SharePanel, VideoPanel } from "./editor/Panels";
 
 const TABS: Tab[] = ["front", "back", "full", "nb"];
 const STORAGE_KEY = "otkritki:card:1";
@@ -92,6 +92,7 @@ export default function Editor() {
         <EditorForm s={s} patch={patch} ready={ready} manifest={manifest} manifestError={manifestError} own={own} setOwn={setOwn} />
         <section className="desk">
           <Preview s={s} img={img} enabled={ready && imgReady} />
+          {s.tab === "full" && <SharePanel s={s} />}
           {s.tab === "full" && <VideoPanel s={s} img={img} />}
           <DownloadPanel s={s} img={img} patch={patch} />
         </section>
