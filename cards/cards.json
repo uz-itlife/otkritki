@@ -1,5 +1,238 @@
 {
-  "soviet": [],
-  "modern": [],
-  "y2027": []
+  "soviet": [
+    {
+      "file": "1.jpg",
+      "name": "Мандарины и часы",
+      "text": false
+    },
+    {
+      "file": "2.jpg",
+      "name": "Ёлка во дворе",
+      "text": true
+    },
+    {
+      "file": "3.jpg",
+      "name": "Волк и Заяц у снеговика",
+      "text": true
+    },
+    {
+      "file": "4.jpg",
+      "name": "Дед Мороз у ёлки",
+      "text": true
+    },
+    {
+      "file": "5.jpg",
+      "name": "Белочки с шаром",
+      "text": true
+    },
+    {
+      "file": "6.jpg",
+      "name": "Ветка с шарами",
+      "text": true
+    },
+    {
+      "file": "7.jpg",
+      "name": "Снеговик и часы",
+      "text": true
+    },
+    {
+      "file": "13.jpg",
+      "name": "Ёлка в лесу",
+      "text": true
+    },
+    {
+      "file": "14.jpg",
+      "name": "Медвежонок на коньках",
+      "text": true
+    },
+    {
+      "file": "15.jpg",
+      "name": "Ёжик и зайчик с шаром",
+      "text": true
+    },
+    {
+      "file": "16.jpeg",
+      "name": "Белочки с подарком",
+      "text": true
+    },
+    {
+      "file": "17.jpeg",
+      "name": "Зайчик с подарками",
+      "text": true
+    },
+    {
+      "file": "18.jpeg",
+      "name": "Медвежонок и зайчик с мешками",
+      "text": true
+    },
+    {
+      "file": "19.jpeg",
+      "name": "Снегурочка на санках",
+      "text": true
+    },
+    {
+      "file": "25.jpg",
+      "name": "Ёлочные игрушки",
+      "text": true
+    },
+    {
+      "file": "26.jpg",
+      "name": "Шишка и шар",
+      "text": true
+    },
+    {
+      "file": "27.jpg",
+      "name": "Шары и колокольчик",
+      "text": true
+    },
+    {
+      "file": "28.jpg",
+      "name": "Дед Мороз",
+      "text": true
+    },
+    {
+      "file": "29.jpg",
+      "name": "Снеговик в полночь",
+      "text": true
+    },
+    {
+      "file": "30.png",
+      "name": "Сани с подарками",
+      "text": true
+    },
+    {
+      "file": "31.jpg",
+      "name": "Волк и Заяц (повтор)",
+      "text": true
+    }
+  ],
+  "modern": [
+    {
+      "file": "3fe7c7dfea3ac1326b12ebe6e61c17c1.jpg",
+      "name": "Ёлка в снегу",
+      "text": false
+    },
+    {
+      "file": "4eb0b9fdf16635acccbcc47a07928b20.jpg",
+      "name": "Снеговик акварелью",
+      "text": false
+    },
+    {
+      "file": "8c8ec07ecf23304f52e03b93bc1ce57d.jpg",
+      "name": "Свечи и мандарины",
+      "text": false
+    },
+    {
+      "file": "66fbdfe6b0938c39b076c1af90930140.jpg",
+      "name": "С наступающим!",
+      "text": true
+    },
+    {
+      "file": "112b7231b7b64e7dd4c46fe2f117eb4a.jpg",
+      "name": "Снеговик с ёлкой",
+      "text": false
+    },
+    {
+      "file": "bc4c3cc90cc3d26d3955eb544035d75d.jpg",
+      "name": "Снегурочка",
+      "text": true
+    },
+    {
+      "file": "c794a965c0288ca62d6ab636b28b5ec9.jpg",
+      "name": "Пингвин в шапке",
+      "text": false
+    },
+    {
+      "file": "d65caf4f70f4da367e9af8bd7b135e52.jpg",
+      "name": "Красные шары",
+      "text": false
+    },
+    {
+      "file": "dc9741b0ca8f992b57a8c9d46b1622d5.png",
+      "name": "Камин и ёлка",
+      "text": false
+    },
+    {
+      "file": "e36a14a9d05131ca644f14ee44386183.jpg",
+      "name": "Ёлка со звездой",
+      "text": false
+    }
+  ],
+  "y2027": [
+    {
+      "file": "0a33841438dae7b9ebd5fdab0dd1ece7.jpg",
+      "name": "Ёлка у камина",
+      "text": false
+    },
+    {
+      "file": "2e7cf23797b84e261ef074607a666ea2.jpg",
+      "name": "Ёлка и северное сияние",
+      "text": false
+    },
+    {
+      "file": "4d5400540fd6cf0b9b3a9bd1cddfb7a2.jpg",
+      "name": "Белый шар на ёлке",
+      "text": false
+    },
+    {
+      "file": "7fe6768d938150b295d21b2d9358ff42.jpg",
+      "name": "Подарок под ёлкой",
+      "text": false
+    },
+    {
+      "file": "23d5bb0e3774f3298bdef0b75c43ec23.jpg",
+      "name": "Барашек с трубой",
+      "text": true
+    },
+    {
+      "file": "14226dd84916c944b39b28fadcd4b188.jpg",
+      "name": "Барашки 2027",
+      "text": true
+    },
+    {
+      "file": "0412172dcc17a83019186e673c40686e.jpg",
+      "name": "Белая гостиная",
+      "text": false
+    },
+    {
+      "file": "694566dde606625ef9ae70565eeb7d9d.jpg",
+      "name": "Ёлка во дворе",
+      "text": false
+    },
+    {
+      "file": "ad1c7934ce090bf6b94a3cb137f47b37.jpg",
+      "name": "Огни на ёлке",
+      "text": false
+    },
+    {
+      "file": "af5b101125466b165ee098bdd3fde60e.jpg",
+      "name": "Часы 2027",
+      "text": false
+    },
+    {
+      "file": "cb8ed85d0cf1d130b3066db58fdd3926.jpg",
+      "name": "Аллея с гирляндами",
+      "text": false
+    },
+    {
+      "file": "f5f2bef08c8fb1e8b0bb7119c8732830.jpg",
+      "name": "Золотой шар",
+      "text": false
+    },
+    {
+      "file": "maxresdefault.jpg",
+      "name": "Золотые цифры 2027",
+      "text": false
+    },
+    {
+      "file": "o43ynubcbae9lmt3d4z41bgk1if35agj.jpg",
+      "name": "Барашек у ёлки",
+      "text": false
+    },
+    {
+      "file": "pngtree-2027-new-year-s-eve-digital-countdown-picture-image_16505081.jpg",
+      "name": "Неоновые 2027",
+      "text": false
+    }
+  ]
 }
