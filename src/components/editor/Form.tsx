@@ -122,6 +122,7 @@ export function EditorForm(props: Props) {
           <Range k="aging" label={E.paper.aging} min={0} max={100} {...f} />
         </div>
         <Check k="worn" label={E.paper.worn} {...f} />
+        <Check k="siteMark" label={E.paper.siteMark} {...f} />
       </fieldset>
 
       <fieldset>

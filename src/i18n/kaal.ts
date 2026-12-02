@@ -86,6 +86,7 @@ export const kaal: Dict = {
       grain: "Dánlik",
       aging: "Eskiriw",
       worn: "Súykelgen shetler",
+      siteMark: "Ashıqxatta sayt mekenjayı", // TODO: проверить носителем
     },
     hand: {
       legend: "Qoljazba",
@@ -113,7 +114,7 @@ export const kaal: Dict = {
     },
     video: {
       title: "Awdarılatuǵın video",
-      note: "Ashıqxat aldı tárepi menen jatadı, awdarıladı, qutlıqlawdı kórsetedi hám qaytadı. Shama menen 7 sekund, Telegram hám WhatsApp ushın qolaylı.",
+      note: "Ashıqxat aldı tárepi menen jatadı, awdarıladı, qutlıqlawdı kórsetedi hám qaytadı. Shama menen 8 sekund, Telegram hám WhatsApp ushın qolaylı.",
       record: "Video jazıw",
       download: "Videonı júklep alıw",
       recording: "Jazılıp atır…",

@@ -1,3 +1,4 @@
+import { SITE_URL } from "../lib/site";
 // Canvas engine for the postcards. Ported from the single-file prototype.
 // Every render function reads the module-level state S / IMG; call through `withState`.
 /* eslint-disable */
@@ -85,7 +86,7 @@ export const DEFAULTS = {tab:"back", preset:"ru:0", text:LANGS[0].items[0], sign
   to:"Азамат и Аксунгуль", addr:"", zip:"", stamp:0, stampLabel:"ПОЧТА", postmark:true, pmDate:"31.12.1987",
   scene:"forest", src:"scene", picCat:"drawn", orient:"auto", title:"С Новым годом!", titleFont:"Marck Script", titlePos:"top", titleArc:"line", titleSize:110, titleColor:"#d23a63", outline:"white", frame:"none",
   layout:"row", deskBg:"wood", nbTitle:"Қутлықлау", nbDate:"31 декабрь", nbRule:"grid",
-  tone:"ivory", grain:35, aging:35, worn:false, font:"Bad Script", hand:100, ink:"#2747b8", seed:7, dlWhat:"back"};
+  tone:"ivory", grain:35, aging:35, worn:false, font:"Bad Script", hand:100, ink:"#2747b8", seed:7, dlWhat:"back", siteMark:true};
 let S = {...DEFAULTS};
 let IMG = null;
 
@@ -250,6 +251,11 @@ function digit(x,d,X,Y,w,h,rng,color){ x.save(); x.strokeStyle=color; x.lineWidt
     x.beginPath(); x.moveTo(X+a[0]*w+j(),Y+a[1]*h+j()); x.lineTo(X+b[0]*w+j(),Y+b[1]*h+j()); x.stroke(); } x.restore(); }
 
 /* ================= back ================= */
+const backImprint=()=>S.siteMark?`© Новогодняя почта · ${SITE_URL}`:"© Новогодняя почта, 1987.  Т. 12 млн.  Ц. 5 к.";
+/* Where the vertical imprint sits on the back (canvas px), for a clickable link in the PDF. */
+function backLinkSpot(){ if(!S.siteMark) return null; const m=mk(10,10).getContext("2d"); m.font='14px "PT Serif", serif'; const w=m.measureText(backImprint()).width; return {x:686,y:880-w,w:18,h:w}; }
+/* Small site address in a corner, drawn last so aging doesn't hide it. */
+function siteCorner(x,W,H,size,color,alpha){ if(!S.siteMark) return; x.save(); x.globalAlpha=alpha; x.fillStyle=color; x.font=`${size}px "PT Sans", sans-serif`; x.textAlign="right"; x.textBaseline="bottom"; x.fillText(SITE_URL,W-size,H-size*.6); x.restore(); }
 function renderBack(){
   const W=1280,H=918,c=mk(W,H),x=c.getContext("2d"),rng=rngFrom(S.seed*31+hash(S.text+S.to));
   paper(x,W,H,rng);
@@ -261,7 +267,7 @@ function renderBack(){
   x.font='15px "PT Sans", sans-serif'; x.fillText("Индекс предприятия связи и адрес отправителя",712,622);
   [692,754,816,878].forEach(y=>hl(712,1232,y));
   hl(15,670,627); x.lineWidth=1.6; x.beginPath(); x.moveTo(670,627); x.lineTo(670,885); x.stroke();
-  x.save(); x.translate(700,880); x.rotate(-Math.PI/2); x.font='14px "PT Serif", serif'; x.fillText("© Новогодняя почта, 1987.  Т. 12 млн.  Ц. 5 к.",0,0); x.restore();
+  x.save(); x.translate(700,880); x.rotate(-Math.PI/2); x.font='14px "PT Serif", serif'; x.fillText(backImprint(),0,0); x.restore();
   for(let i=0;i<7;i++) x.fillRect(58+i*80,712,64,16); x.fillRect(58,738,64,8);
   const zip=(S.zip||"").replace(/\D/g,"").slice(0,6);
   for(let i=0;i<6;i++){ stencil(x,148+i*80,752,46,80); if(zip[i]) digit(x,zip[i],148+i*80,752,46,80,rng,S.ink); }
@@ -415,11 +421,15 @@ function renderFront(){
 /* ================= notebook ================= */
 function renderNotebook(){
   const A4=S.nbRule==="a4"; /* blank A4 sheet: no rules, no spiral, 210:297 */
-  const W=731,H=A4?1034:928,CELL=23,LH=46,SIZE=Math.round(30*S.hand/100),out=[];
-  const meas=mk(10,10).getContext("2d"); meas.font=handFont(SIZE);
-  const items=wrap(meas,S.text,560).map(t=>({t}));
-  const sig=signLines(meas,520); sig.forEach((t,i)=>items.push({t,heart:S.heart&&i===sig.length-1,sign:true}));
-  if(S.nbDate.trim()) items.push({t:S.nbDate});
+  const W=731,H=A4?1034:928,CELL=23,out=[];
+  const lay=k=>{ const SIZE=Math.round(30*k*S.hand/100), meas=mk(10,10).getContext("2d"); meas.font=handFont(SIZE);
+    const items=wrap(meas,S.text,560).map(t=>({t}));
+    const sig=signLines(meas,520); sig.forEach((t,i)=>items.push({t,heart:S.heart&&i===sig.length-1,sign:true}));
+    if(S.nbDate.trim()) items.push({t:S.nbDate});
+    return {SIZE,LH:46*k,items,k}; };
+  /* A short text gets bigger handwriting on 3 cells instead of 2, filling ~2/3 of the sheet. */
+  const big=lay(1.5), rows=big.items.length+(S.nbTitle.trim()?1:0);
+  const {SIZE,LH,items,k}=CELL/2+big.LH-10+(rows-1)*big.LH<=H*.72?big:lay(1);
   const rng=rngFrom(S.seed*13+hash(S.text));
   let page=0,idx=0;
   while(idx<items.length||page===0){
@@ -427,7 +437,7 @@ function renderNotebook(){
     paper(x,W,H,rng);
     x.strokeStyle="rgba(90,140,200,.42)"; x.lineWidth=1;
     if(S.nbRule==="grid") for(let gx=CELL/2;gx<W;gx+=CELL){ x.beginPath(); x.moveTo(gx+.5,0); x.lineTo(gx+.5,H); x.stroke(); }
-    if(!A4) for(let gy=CELL/2+(S.nbRule==="lines"?CELL:0);gy<H;gy+=S.nbRule==="lines"?LH:CELL){ x.beginPath(); x.moveTo(0,gy+.5+(S.nbRule==="lines"?2:0)); x.lineTo(W,gy+.5+(S.nbRule==="lines"?2:0)); x.stroke(); }
+    if(!A4) for(let gy=S.nbRule==="lines"?(CELL/2+LH-10-11*k)%LH:CELL/2;gy<H;gy+=S.nbRule==="lines"?LH:CELL){ x.beginPath(); x.moveTo(0,gy+.5); x.lineTo(W,gy+.5); x.stroke(); }
     const left=page%2===0, sx=left?0:W-22;
     if(S.nbRule==="lines"){ x.strokeStyle="rgba(210,60,60,.55)"; x.lineWidth=1.5; const mx=left?W-60:60; x.beginPath(); x.moveTo(mx,0); x.lineTo(mx,H); x.stroke(); }
     if(!A4){ x.fillStyle=tone(); x.fillRect(sx,0,22,H); }
@@ -444,6 +454,7 @@ function renderNotebook(){
     age(x,W,H,rng);
     page++; if(page>6) break;
   }
+  { const c=out[out.length-1]; siteCorner(c.getContext("2d"),c.width-(A4?0:22),c.height,15,"#3a3a3a",.35); }
   return out;
 }
 
@@ -468,6 +479,7 @@ function renderSpread(front,back){
   const c=mk(W,H),x=c.getContext("2d"),rng=rngFrom(S.seed*5+1); deskBg(x,W,H,rng);
   if(row){ placeCard(x,front,W*.27,H*.5,680,600,-.045); placeCard(x,back,W*.73,H*.5,680,600,.035); }
   else { placeCard(x,front,W*.5,H*.27,760,560,-.03); placeCard(x,back,W*.5,H*.73,760,560,.025); }
+  siteCorner(x,W,H,18,S.deskBg==="white"||S.deskBg==="snow"?"#55606e":"#ffffff",.6);
   return c;
 }
 /* true-perspective flip by vertical strips */
@@ -489,7 +501,9 @@ export function drawFlip(x,front,back,cx,cy,bw,bh,theta){
 }
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 export function thetaAt(t){ if(t<1.2) return 0; if(t<2.4) return ease((t-1.2)/1.2)*Math.PI; if(t<4.8) return Math.PI; if(t<6) return Math.PI+ease((t-4.8)/1.2)*Math.PI; return 0; }
-export const VIDEO_LEN=6.8;
+export const VIDEO_LEN=8;
+/* The last seconds of the clip: the card shrinks and the site address shows. */
+export const VIDEO_OUTRO=1.2;
 
 
 /* ================= public API ================= */
@@ -511,6 +525,7 @@ export const render={
   portrait:(st,img)=>withState(st,img,isPortrait),
   front:(st,img)=>withState(st,img,renderFront),
   back:(st,img)=>withState(st,img,renderBack),
+  backLink:(st)=>withState(st,null,backLinkSpot),
   notebook:(st,img)=>withState(st,img,renderNotebook),
   spread:(st,img)=>withState(st,img,()=>renderSpread(renderFront(),renderBack())),
   desk:(st,W,H)=>withState(st,null,()=>{ const c=mk(W,H); deskBg(c.getContext("2d"),W,H,rngFrom(S.seed*5+1)); return c; }),

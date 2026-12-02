@@ -1,13 +1,16 @@
-import { render, mk, drawFlip, thetaAt, VIDEO_LEN, type CardState } from "@/engine/postcard";
+import { render, mk, drawFlip, thetaAt, VIDEO_LEN, VIDEO_OUTRO, type CardState } from "@/engine/postcard";
+import { SITE_URL } from "./site";
 
 export interface VideoResult { blob: Blob; ext: "mp4" | "webm" }
 
-/** Records a ~7 s clip: the card shows its front, flips to the back and returns. */
+/** Records an ~8 s clip: the card shows its front, flips to the back, returns, then shrinks under the site address. */
 export function canRecord(): boolean {
   return typeof window !== "undefined" && "MediaRecorder" in window && "captureStream" in HTMLCanvasElement.prototype;
 }
 
-export function recordFlip(state: CardState, image: HTMLImageElement | null, mark?: (c: HTMLCanvasElement) => void): Promise<VideoResult> {
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+export function recordFlip(state: CardState, image: HTMLImageElement | null, outro: string, mark?: (c: HTMLCanvasElement) => void): Promise<VideoResult> {
   const types = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
   const mime = types.find((t) => MediaRecorder.isTypeSupported(t)) ?? "";
   const ext = mime.includes("mp4") ? "mp4" : "webm";
@@ -37,7 +40,22 @@ export function recordFlip(state: CardState, image: HTMLImageElement | null, mar
       x.drawImage(bg, 0, 0);
       const th = thetaAt(t);
       const lift = Math.abs(Math.sin(th)) * 14;
-      drawFlip(x, front, back, W / 2, H / 2 - lift + Math.sin(t * 1.6) * 3, 820, (820 * 918) / 1280, th);
+      const e = state.siteMark ? ease(Math.min(1, Math.max(0, (t - (VIDEO_LEN - VIDEO_OUTRO)) / VIDEO_OUTRO))) : 0;
+      const k = 1 - 0.4 * e;
+      drawFlip(x, front, back, W / 2, H / 2 - lift + Math.sin(t * 1.6) * 3 - 70 * e, 820 * k, ((820 * 918) / 1280) * k, th);
+      if (e > 0) {
+        x.save();
+        x.globalAlpha = e;
+        x.textAlign = "center";
+        x.fillStyle = "#fff";
+        x.shadowColor = "rgba(0,0,0,.6)";
+        x.shadowBlur = 8;
+        x.font = '64px "Marck Script", cursive';
+        x.fillText(outro, W / 2, H - 120);
+        x.font = '30px "PT Sans", sans-serif';
+        x.fillText(SITE_URL, W / 2, H - 70);
+        x.restore();
+      }
       x.fillStyle = "rgba(255,255,255,.85)";
       for (const p of snow) {
         x.beginPath();

@@ -18,7 +18,8 @@ function videoFile(v: { blob: Blob; ext: string }, name: string): File | null {
 }
 
 export function VideoPanel({ s, img }: { s: CardState; img: Img }) {
-  const T = useT().editor;
+  const D = useT();
+  const T = D.editor;
   const VD = T.video;
   const DL = T.download;
   const [busy, setBusy] = useState(false);
@@ -31,7 +32,7 @@ export function VideoPanel({ s, img }: { s: CardState; img: Img }) {
     setBusy(true);
     setStatus(VD.recording);
     try {
-      const { blob, ext } = await recordFlip(s, img);
+      const { blob, ext } = await recordFlip(s, img, D.shared.make);
       setVideo({ blob, ext, url: URL.createObjectURL(blob) });
       setStatus(VD.done(ext, (blob.size / 1048576).toFixed(1)));
     } catch {
@@ -135,7 +136,10 @@ export function DownloadPanel({ s, img, patch }: { s: CardState; img: Img; patch
   const [note, setNote] = useState<string | null>(null);
   const go = async (fmt: Format) => {
     try {
-      await saveFiles(await buildFiles(itemsFor(s, img, DL.files), fmt, pdfKind(s.dlWhat), pdfName(s.dlWhat, DL.files)));
+      const spot = render.backLink(s);
+      const page = s.dlWhat === "back" ? 0 : s.dlWhat === "both" ? 1 : -1;
+      const link = spot && page >= 0 ? { page, ...spot } : undefined;
+      await saveFiles(await buildFiles(itemsFor(s, img, DL.files), fmt, pdfKind(s.dlWhat), pdfName(s.dlWhat, DL.files), link));
       setNote(DL.done(fmt));
     } catch (e) {
       setNote(DL.failed(e instanceof Error ? e.message : String(e)));

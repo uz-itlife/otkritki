@@ -42,6 +42,8 @@ export interface CardState {
   ink: string;
   seed: number;
   dlWhat: string;
+  /** Print the site address on the back, the sheet, the spread and the video. */
+  siteMark: boolean;
 }
 
 export interface Lang { id: string; label: string; items: string[] }
@@ -56,6 +58,7 @@ export const TONES: Record<string, string>;
 export const STAMPS: Stamp[];
 export const DEFAULTS: CardState;
 export const VIDEO_LEN: number;
+export const VIDEO_OUTRO: number;
 
 export function sanitize(state: unknown): CardState;
 export function watermark(c: HTMLCanvasElement): HTMLCanvasElement;
@@ -73,6 +76,8 @@ export const render: {
   portrait(st: Partial<CardState>, img?: Img): boolean;
   front(st: Partial<CardState>, img?: Img): HTMLCanvasElement;
   back(st: Partial<CardState>, img?: Img): HTMLCanvasElement;
+  /** Rectangle of the printed site address on the back, in canvas px; null when it is switched off. */
+  backLink(st: Partial<CardState>): { x: number; y: number; w: number; h: number } | null;
   notebook(st: Partial<CardState>, img?: Img): HTMLCanvasElement[];
   spread(st: Partial<CardState>, img?: Img): HTMLCanvasElement;
   desk(st: Partial<CardState>, W: number, H: number): HTMLCanvasElement;

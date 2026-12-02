@@ -86,6 +86,7 @@ export const uzl: Dict = {
       grain: "Donadorlik",
       aging: "Eskirish",
       worn: "Ishqalangan chetlar",
+      siteMark: "Tabriknomada sayt manzili",
     },
     hand: {
       legend: "Qo‘lyozma",
@@ -113,7 +114,7 @@ export const uzl: Dict = {
     },
     video: {
       title: "Ag‘dariladigan video",
-      note: "Tabriknoma old tomoni bilan yotadi, ag‘dariladi, tabrikni ko‘rsatadi va qaytadi. Taxminan 7 soniya, Telegram va WhatsApp uchun mos.",
+      note: "Tabriknoma old tomoni bilan yotadi, ag‘dariladi, tabrikni ko‘rsatadi va qaytadi. Taxminan 8 soniya, Telegram va WhatsApp uchun mos.",
       record: "Video yozish",
       download: "Videoni yuklab olish",
       recording: "Yozilmoqda…",
