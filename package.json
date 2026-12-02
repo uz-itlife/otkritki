@@ -12,6 +12,7 @@
     "cards": "node scripts/build-cards.mjs"
   },
   "dependencies": {
+    "@vercel/blob": "^2.9.0",
     "jspdf": "^2.5.2",
     "next": "16.4.6",
     "react": "19.3.0",

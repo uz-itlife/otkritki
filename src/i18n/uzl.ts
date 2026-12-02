@@ -128,6 +128,10 @@ export const uzl: Dict = {
       note: "PDF «Ikki tomoni» — haqiqiy tabriknoma o‘lchamidagi ikki sahifa (148 × 105 mm), ikki tomonlama chop etish uchun qulay. PNG, JPG va JFIF’da «Ikki tomoni» — ikkita alohida fayl.",
       done: (fmt: string) => `Tayyor: ${fmt.toUpperCase()}. Fayl yuklanmalarda ko‘rinmasa, rasmni uzoq bosib saqlang.`,
       failed: (msg: string) => `Bo‘lmadi: ${msg}`,
+      send: "Yuborish",
+      tgHint: "Telegram’da fayl emas, foto sifatida yuboring, shunda nom yozuvi chiqmaydi",
+      shareText: (url: string) => `Yangi yilingiz muborak! O‘z tabriknomangizni yarating: ${url}`,
+      files: { front: "Tabriknoma — old tomoni", back: "Tabriknoma — orqa tomoni", both: "Tabriknoma — ikki tomoni", spread: "Tabriknoma — yoyma", nb: "Tabriknoma — varaq", video: "Tabriknoma" },
     },
     share: {
       title: "Tabriknoma havolasi",

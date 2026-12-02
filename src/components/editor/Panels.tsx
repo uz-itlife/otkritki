@@ -3,15 +3,24 @@
 import { useEffect, useState } from "react";
 import { render, type CardState } from "@/engine/postcard";
 import { canRecord, recordFlip } from "@/lib/video";
-import { exportFiles, saveBlob, type Format, type PdfKind } from "@/lib/download";
+import { buildFiles, canShareFiles, saveBlob, saveFiles, shareFiles, type Format, type PdfKind } from "@/lib/download";
+import { SITE_URL } from "@/lib/site";
 import { encodeCard } from "@/lib/share";
 import { useT } from "@/i18n";
 import { Sel, type Patch } from "./controls";
 
 type Img = HTMLImageElement | null;
 
+/** The video as a shareable file, or null when the share sheet won't take it (webm on most phones). */
+function videoFile(v: { blob: Blob; ext: string }, name: string): File | null {
+  const f = new File([v.blob], `${name}.${v.ext}`, { type: v.ext === "mp4" ? "video/mp4" : "video/webm" });
+  try { return navigator.canShare?.({ files: [f] }) ? f : null; } catch { return null; }
+}
+
 export function VideoPanel({ s, img }: { s: CardState; img: Img }) {
-  const VD = useT().editor.video;
+  const T = useT().editor;
+  const VD = T.video;
+  const DL = T.download;
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [video, setVideo] = useState<{ blob: Blob; ext: string; url: string } | null>(null);
@@ -38,7 +47,10 @@ export function VideoPanel({ s, img }: { s: CardState; img: Img }) {
       <p className="note">{VD.note}</p>
       <div className="acts">
         <button type="button" className="btn solid" disabled={busy} onClick={record}>{VD.record}</button>
-        {video && <button type="button" className="btn" onClick={() => saveBlob(video.blob, `otkrytka.${video.ext}`)}>{VD.download}</button>}
+        {video && <button type="button" className="btn" onClick={() => saveBlob(video.blob, `${DL.files.video}.${video.ext}`)}>{VD.download}</button>}
+        {video && videoFile(video, DL.files.video) && (
+          <button type="button" className="btn" onClick={() => shareFiles([videoFile(video, DL.files.video)!], DL.shareText(SITE_URL)).catch(() => setStatus(VD.failed))}>{DL.send}</button>
+        )}
         <span className="note" aria-live="polite">{status}</span>
       </div>
       {video && <video src={video.url} controls playsInline loop autoPlay muted />}
@@ -91,24 +103,47 @@ export function SharePanel({ s }: { s: CardState }) {
   );
 }
 
-function itemsFor(s: CardState, img: Img): [string, HTMLCanvasElement][] {
+type Files = ReturnType<typeof useT>["editor"]["download"]["files"];
+
+function itemsFor(s: CardState, img: Img, F: Files): [string, HTMLCanvasElement][] {
   switch (s.dlWhat) {
-    case "front": return [["otkrytka-licevaya", render.front(s, img)]];
-    case "back": return [["otkrytka-oborot", render.back(s, img)]];
-    case "both": return [["otkrytka-licevaya", render.front(s, img)], ["otkrytka-oborot", render.back(s, img)]];
-    case "spread": return [["otkrytka-razvorot", render.spread(s, img)]];
-    default: return render.notebook(s, img).map((c, i) => [`otkrytka-tetrad-${i + 1}`, c]);
+    case "front": return [[F.front, render.front(s, img)]];
+    case "back": return [[F.back, render.back(s, img)]];
+    case "both": return [[F.front, render.front(s, img)], [F.back, render.back(s, img)]];
+    case "spread": return [[F.spread, render.spread(s, img)]];
+    default: {
+      const pages = render.notebook(s, img);
+      return pages.map((c, i) => [pages.length > 1 ? `${F.nb} ${i + 1}` : F.nb, c]);
+    }
   }
+}
+
+const pdfKind = (w: string): PdfKind => (w === "spread" ? "spread" : w === "nb" ? "notebook" : "card");
+const pdfName = (w: string, F: Files) => F[w as keyof Files] ?? F.front;
+
+/** canShare needs the browser, so it is read after mount to keep the server render identical. */
+function useCanShare() {
+  const [ok, setOk] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setOk(canShareFiles()), []);
+  return ok;
 }
 
 export function DownloadPanel({ s, img, patch }: { s: CardState; img: Img; patch: Patch }) {
   const DL = useT().editor.download;
+  const canShare = useCanShare();
   const [note, setNote] = useState<string | null>(null);
   const go = async (fmt: Format) => {
-    const kind: PdfKind = s.dlWhat === "spread" ? "spread" : s.dlWhat === "nb" ? "notebook" : "card";
     try {
-      await exportFiles(itemsFor(s, img), fmt, kind, `otkrytka-${s.dlWhat}`);
+      await saveFiles(await buildFiles(itemsFor(s, img, DL.files), fmt, pdfKind(s.dlWhat), pdfName(s.dlWhat, DL.files)));
       setNote(DL.done(fmt));
+    } catch (e) {
+      setNote(DL.failed(e instanceof Error ? e.message : String(e)));
+    }
+  };
+  const send = async () => {
+    try {
+      await shareFiles(await buildFiles(itemsFor(s, img, DL.files), "jpg", "card", DL.files.front), DL.shareText(SITE_URL));
     } catch (e) {
       setNote(DL.failed(e instanceof Error ? e.message : String(e)));
     }
@@ -118,10 +153,12 @@ export function DownloadPanel({ s, img, patch }: { s: CardState; img: Img; patch
       <h2>{DL.title}</h2>
       <Sel k="dlWhat" label={DL.what} opts={DL.whatOpts} s={s} patch={patch} />
       <div className="acts">
+        {canShare && <button type="button" className="btn solid" onClick={send}>{DL.send}</button>}
         {(["png", "jpg", "jfif", "pdf"] as const).map((f) => (
           <button key={f} type="button" className="btn" onClick={() => go(f)}>{f.toUpperCase()}</button>
         ))}
       </div>
+      <p className="note">{DL.tgHint}</p>
       <p className="note" aria-live="polite">{note ?? DL.note}</p>
     </div>
   );

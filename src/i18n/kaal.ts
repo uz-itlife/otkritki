@@ -128,6 +128,11 @@ export const kaal: Dict = {
       note: "PDF «Eki tárepi» — haqıyqıy ashıqxat ólshemindegi eki bet (148 × 105 mm), eki tárepleme basıp shıǵarıw ushın qolaylı. PNG, JPG hám JFIF-te «Eki tárepi» — eki bólek fayl.",
       done: (fmt: string) => `Tayın: ${fmt.toUpperCase()}. Fayl júklewlerde kórinbese, súwretti uzaq basıp saqlań.`,
       failed: (msg: string) => `Bolmadı: ${msg}`,
+      // TODO: проверить носителем
+      send: "Jiberiw",
+      tgHint: "Telegram-da fayl emes, súwret sıpatında jiberiń, sonda at jazıwı shıqpaydı",
+      shareText: (url: string) => `Jańa jılıńız qutlı bolsın! Óz ashıqxatıńızdı jasań: ${url}`,
+      files: { front: "Ashıqxat — aldı tárepi", back: "Ashıqxat — arqa tárepi", both: "Ashıqxat — eki tárepi", spread: "Ashıqxat — jayma", nb: "Ashıqxat — paraq", video: "Ashıqxat" },
     },
     share: {
       title: "Ashıqxat siltemesi",
