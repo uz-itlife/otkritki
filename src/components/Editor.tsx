@@ -25,7 +25,8 @@ function readSaved(): CardState {
 }
 
 export default function Editor() {
-  const E = useT().editor;
+  const D = useT();
+  const E = D.editor;
   const fonts = useFontsReady();
   const [s, setS] = useState<CardState>(DEFAULTS);
   const [loaded, setLoaded] = useState(false);
@@ -77,6 +78,7 @@ export default function Editor() {
     <div className="wrap">
       <header>
         <h1><Link href="/">{E.title}</Link></h1>
+        <Link className="help-link" href="/help">{D.footer.help}</Link>
         <LangSwitch />
         <p>{E.lead}</p>
       </header>

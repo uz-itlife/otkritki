@@ -1,4 +1,4 @@
-import { ru, type Dict, type Opt } from "./ru";
+import { ru, type Block, type Dict, type Opt, type Section } from "./ru";
 
 export const kaal: Dict = {
   meta: {
@@ -167,5 +167,24 @@ export const kaal: Dict = {
     stats: "Sayt statistika jıynaydı (Yandex Metrika).",
     more: "Tolıǵıraq",
     help: "Járdem",
+  },
+  // TODO: проверить носителем
+  help: {
+    title: "Járdem",
+    toc: "Mazmunı",
+    make: "Ashıqxat jasaw",
+    sections: [
+      { id: "make", h: "Ashıqxattı qalay jasaw kerek", body: ["Ashıqxat haqıyqıy pochta ashıqxatı sıyaqlı: aldında súwret, arqasında qolıńız benen jazılǵan qutlıqlawıńız, marka hám mánzil. Hámmesi brauzerde islenedi, dizimnen ótiw kerek emes.", { ol: ["**Aldı tárepi.** «Sızılǵan», «Sovet dáwiri», «Zamanagóy» yamasa «2027-jıl» toplamlarınan súwret saylań. Óz súwretińizdi de júklewińizge boladı: «Ózińizdiki» bólimi. Súwret tik bolsa, ashıqxat ta ózi tik boladı. Tómende jazıwdı, onıń shriftin, reńin, ornın hám ramkasın ózgertiwge boladı. Súwrette jazıw aldınnan bar bolsa, «Jazıw» maydanın bos qaldırıwǵa boladı.", "**Arqa tárepi.** «Qutlıqlaw tekstin saylań» diziminde orıs, ózbek hám qaraqalpaq tillerinde tayın qosıqlar hám tilekler bar. Óz tekstińizdi de jazıwıńızǵa boladı. «Qoltańba (kimnen)», «Kimge» hám «Qayaqqa» maydanların, indeksti toltırıń, marka hám shtamp saylań.", "**Qoljazba hám qaǵaz.** Qoljazba hám siya reńin saylań. «Qaytadan jazıw» túymesi qoljazbanı azmaz ózgertedi, siz jáne bir ret jazǵanday. «Qaǵaz» bóliminde ashıqxattı eskirtiwge boladı.", "**Tolıq.** Bul jerde eki tárepi de kórinedi. Ashıqxattı basıń, ol awdarıladı.", "**Jiberiń yamasa júklep alıń.**"] }] },
+      { id: "send", h: "Ashıqxattı qalay jiberiw kerek", body: [["**«Jiberiw»** (telefonda). «Bólisiw» menyusı ashıladı. Telegram, WhatsApp yamasa basqa qosımshanı saylań, ashıqxat ápiwayı súwret bolıp ketedi.", "**«Silteme alıw».** Sayt ashıqxattı saqlaydı hám qısqa silteme beredi. Alıwshı onı ashıp, ashıqxattı awdara aladı. Silteme 90 kún isleydi. Siltemesi bar hárkim ashıqxattı kóre aladı.", "**«Júklep alıw».** Fayl telefonǵa yamasa kompyuterge saqlanadı."], "**Telegram ushın áhmiyetli.** Júklep alınǵan fayldı jibergende, onı súwret sıpatında jiberiń: qısqısh → «Galereya». «Fayl» bántin saylamań, bolmasa súwrettiń astında fayl atı jazılǵan jazıw shıǵadı."] },
+      { id: "format", h: "Qaysı formattı saylaw kerek", body: [["**JPG** — messenjerlerge jiberiw ushın, fayl kishi.", "**PNG** — eń jaqsı sapa, fayl úlkenirek.", "**JFIF** — JPG penen birdey, tek keńeytpesi basqa. Programma yamasa sayt sorasa, sonı saylań.", "**PDF** — baspaǵa shıǵarıw ushın. Hár tárep haqıyqıy ashıqxat ólshemindegi (148 × 105 mm) bólek bette.", "**Video** — ashıqxat jawıp atırǵan qar astında awdarıladı, shama menen 8 sekund. Storis hám messenjerler ushın qolaylı."], "**Neni júklep alıw:**", ["**Aldı tárepi** yamasa **Arqa tárepi** — bir tárep.", "**Eki tárepi** — eki fayl.", "**Jayma** — eki tárep bir súwrette qatar.", "**Paraq** — qutlıqlaw dápter paraǵında."]] },
+      { id: "print", h: "Qalay baspaǵa shıǵarıw kerek", body: ["«Eki tárepi» PDF faylın júklep alıń hám qalıń qaǵazǵa eki tárepleme basıp shıǵarıń. Aldın bir paraqta sınap kóriń: hár qıylı printerlerde paraqtı awdarıw hár qıylı sazlanadı."] },
+      { id: "faq", h: "Kóp beriletuǵın sorawlar", body: [["**Ashıqxatta eki «Jańa jılıńız benen!» jazıwı bar.** Súwrette óziniń jazıwı aldınnan bar. «Aldı tárepi» bólimindegi «Jazıw» maydanın tazalań.", "**Óz súwretim bet qayta júklengennen keyin joǵalıp ketti.** «Silteme alıw» túymesin baspaǵanıńızsha, sayt súwretińizdi ózinde saqlamaydı. Onı qaytadan júkleń.", "**«Jiberiw» túymesi joq.** Ol telefonlarda hám geypara brauzerlerde bar. Kompyuterde «Júklep alıw» yamasa «Silteme alıw» túymesin paydalanıń.", "**Video jazılmay atır.** Chrome yamasa Safari brauzeriniń eń sońǵı versiyasın sınap kóriń.", "**Háripler basqasha kórinip atır.** Bir-eki sekund kútiń: qoljazbalar internetten júklenedi. Járdem bermese, betti jańalań.", "**Siltemeni jibergennen keyin tekstte qáte taptıńız.** Ashıqxattı dúzetiń hám «Silteme alıw» túymesin jáne basıń. Jańa silteme payda boladı."]] },
+    ] as Section[],
+  },
+  // TODO: проверить носителем
+  privacy: {
+    title: "Qupıyalılıq",
+    updated: "Jańalanǵan sánesi",
+    body: ["Qısqasha: qutlıqlawlarıńızdıń tekstin, atlardı hám mánzillerdi biz jıynamaymız hám statistikaǵa bermeymiz.", "**Statistika neni jıynaydı.** Sayt adamlar neden paydalanatuǵının hám neni jaqsılaw kerekligin túsiniw ushın Yandex Metrikanı paydalanadı. Ol tómendegilerdi kóredi:", ["saytqa qansha adam kiretuǵının, qaysı qurılma hám brauzerden, qaysı qaladan hám qay jerden kelgenin (mısalı, Telegram-nan);", "qaysı túymeler basılatuǵının: mısalı, «arqa tárepiniń PDF faylı júklep alındı», «3-sovet súwreti saylandı», «qaraqalpaq tilinde silteme jasaldı»;", "seans jazıwları (Vebvizor): adam bette qalay háreket etkeni. Qutlıqlaw, qoltańba, atlar hám mánzil maydanları jazıwda jasırılǵan."], "**Statistika neni kórmeydi.** Qutlıqlaw teksti, qoltańba, «Kimge», «Qayaqqa», indeks hám siz júklep alatuǵın fayllardıń mazmunı.", "**Qısqa siltemeler.** «Silteme alıw» túymesin basqanıńızda ashıqxat (tekst, sazlawlar hám súwret) serverde saqlanadı. Siltemesi bar hárkim onı kóre aladı. 90 kúnnen keyin ol avtomat túrde óshiriledi. Tek «Júklep alıw» yamasa «Jiberiw» túymesin bassańız, ashıqxat serverde saqlanbaydı.", "**Óz súwretińiz.** «Silteme alıw» túymesin baspaǵanıńızsha, ol tek brauzerińizde qaladı.", "**Statistikadan qalay bas tartıw kerek.** Reklama blokirovkalawshısın ornatıwıńızǵa yamasa Metrikanı Yandex kórsetpesi boyınsha óshiriwińizge boladı: https://yandex.ru/support/metrica/general/opt-out.html", "**Sorawlar hám ashıqxattı múddetinen aldın óshiriw.** Bizge jazıń: baxrom9791@gmail.com. Ashıqxattıń siltemesin jiberiń, biz onı óshiremiz."] as Block[],
   },
 };

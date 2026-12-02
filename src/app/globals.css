@@ -89,3 +89,12 @@ hr{border:0;border-top:1px solid var(--line);margin:2px 0}
 .foot{max-width:1320px;margin:28px auto 8px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;font-size:13px;color:var(--muted)}
 .foot p{margin:0}
 .foot a{color:inherit}
+.help-link{margin-left:auto;align-self:center;color:var(--ink)}
+.help-link+.lang{margin-left:0}
+.doc{max-width:65ch;width:100%;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,4vw,32px);box-sizing:border-box;font-size:16px;line-height:1.55}
+.doc h2{font-family:var(--f-display);font-weight:400;font-size:clamp(30px,5vw,40px);color:var(--red);margin:0 0 8px}
+.doc h3{font-size:19px;margin:28px 0 8px;scroll-margin-top:16px}
+.doc p,.doc ul,.doc ol{margin:0 0 10px}
+.doc li{margin-bottom:6px}
+.doc a:not(.btn){color:var(--ink)}
+.doc nav ul{padding-left:20px}
