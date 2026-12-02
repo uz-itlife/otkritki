@@ -7,13 +7,17 @@ import { useT } from "@/i18n";
 export type Patch = (p: Partial<CardState>) => void;
 type KeysOf<T> = { [K in keyof CardState]: CardState[K] extends T ? K : never }[keyof CardState];
 
+/* Personal fields: Yandex Metrika neither records their text nor keystrokes. */
+const PRIVATE = new Set<keyof CardState>(["text", "signPrefix", "sign", "to", "addr", "zip", "nbTitle", "nbDate", "title"]);
+const hide = (k: keyof CardState, cls?: string) => [cls, PRIVATE.has(k) ? "ym-hide-content ym-disable-keys" : ""].filter(Boolean).join(" ") || undefined;
+
 interface Base<K> { k: K; label: ReactNode; s: CardState; patch: Patch }
 
 export function Text({ k, label, s, patch, ...rest }: Base<KeysOf<string>> & { placeholder?: string; list?: string; maxLength?: number; inputMode?: "numeric" }) {
   return (
     <label>
       {label}
-      <input type="text" value={s[k]} onChange={(e) => patch({ [k]: e.target.value })} {...rest} />
+      <input type="text" className={hide(k)} value={s[k]} onChange={(e) => patch({ [k]: e.target.value })} {...rest} />
     </label>
   );
 }
@@ -22,7 +26,7 @@ export function Area({ k, label, s, patch, className, placeholder, onEdit }: Bas
   return (
     <label>
       {label}
-      <textarea className={className} placeholder={placeholder} value={s[k]}
+      <textarea className={hide(k, className)} placeholder={placeholder} value={s[k]}
         onChange={(e) => patch({ [k]: e.target.value, ...onEdit?.() })} />
     </label>
   );

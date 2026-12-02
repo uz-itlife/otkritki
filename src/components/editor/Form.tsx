@@ -2,6 +2,7 @@
 
 import { HANDS, INKS, LANGS, TCOLORS, type CardState, type Tab } from "@/engine/postcard";
 import type { Manifest } from "@/lib/cards";
+import { goal } from "@/lib/metrika";
 import { useT } from "@/i18n";
 import { Area, Check, Range, Sel, Stamps, Swatches, Text, type Patch } from "./controls";
 import { PicturePicker } from "./PicturePicker";
@@ -30,6 +31,7 @@ export function EditorForm(props: Props) {
     const [l, i] = v.split(":");
     const text = LANGS.find((z) => z.id === l)?.items[+i];
     patch(text === undefined ? { preset: "custom" } : { preset: v, text });
+    if (text !== undefined) goal("preset", { lang: l, n: +i });
   };
 
   return (

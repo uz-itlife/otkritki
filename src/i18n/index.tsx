@@ -6,6 +6,7 @@ import { uzc } from "./uzc";
 import { uzl } from "./uzl";
 import { kaac } from "./kaac";
 import { kaal } from "./kaal";
+import { goal } from "@/lib/metrika";
 
 /* Same ids as the greeting languages in the engine's LANGS. */
 export const LOCALES = [
@@ -59,7 +60,7 @@ export function LangSwitch() {
   return (
     <label className="lang">
       <span className="sr">{useT().lang}</span>
-      <select value={lang} onChange={(e) => setLang(e.target.value as Locale)}>
+      <select value={lang} onChange={(e) => { setLang(e.target.value as Locale); goal("ui_lang", { lang: e.target.value }); }}>
         {LOCALES.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
       </select>
     </label>

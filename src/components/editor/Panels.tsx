@@ -6,6 +6,7 @@ import { canRecord, recordFlip } from "@/lib/video";
 import { buildFiles, canShareFiles, saveBlob, saveFiles, shareFiles, type Format, type PdfKind } from "@/lib/download";
 import { SITE_URL } from "@/lib/site";
 import { langFromPreset } from "@/lib/cardMeta";
+import { goal } from "@/lib/metrika";
 import { useLang, useT } from "@/i18n";
 import { Sel, type Patch } from "./controls";
 
@@ -34,6 +35,7 @@ export function VideoPanel({ s, img }: { s: CardState; img: Img }) {
     try {
       const { blob, ext } = await recordFlip(s, img, D.shared.make);
       setVideo({ blob, ext, url: URL.createObjectURL(blob) });
+      goal("video_record");
       setStatus(VD.done(ext, (blob.size / 1048576).toFixed(1)));
     } catch {
       setStatus(VD.failed);
@@ -48,9 +50,9 @@ export function VideoPanel({ s, img }: { s: CardState; img: Img }) {
       <p className="note">{VD.note}</p>
       <div className="acts">
         <button type="button" className="btn solid" disabled={busy} onClick={record}>{VD.record}</button>
-        {video && <button type="button" className="btn" onClick={() => saveBlob(video.blob, `${DL.files.video}.${video.ext}`)}>{VD.download}</button>}
+        {video && <button type="button" className="btn" onClick={() => { saveBlob(video.blob, `${DL.files.video}.${video.ext}`); goal("video_download"); }}>{VD.download}</button>}
         {video && videoFile(video, DL.files.video) && (
-          <button type="button" className="btn" onClick={() => shareFiles([videoFile(video, DL.files.video)!], DL.shareText(SITE_URL)).catch(() => setStatus(VD.failed))}>{DL.send}</button>
+          <button type="button" className="btn" onClick={() => shareFiles([videoFile(video, DL.files.video)!], DL.shareText(SITE_URL)).then((ok) => { if (ok) goal("video_download"); }, () => setStatus(VD.failed))}>{DL.send}</button>
         )}
         <span className="note" aria-live="polite">{status}</span>
       </div>
@@ -113,6 +115,7 @@ export function SharePanel({ s, img }: { s: CardState; img: Img }) {
       const out = (await r.json().catch(() => ({}))) as { url?: string; error?: string };
       if (!r.ok || !out.url) throw new Error(out.error || String(r.status));
       setLink(out.url);
+      goal("link_create", { lang });
       setStatus("");
     } catch (e) {
       setFailed(true);
@@ -126,7 +129,7 @@ export function SharePanel({ s, img }: { s: CardState; img: Img }) {
     if (!link) return;
     try { await navigator.clipboard.writeText(link); setStatus(SH.copied); } catch { setStatus(SH.manual); }
   };
-  const send = () => { if (link) navigator.share({ url: link, text: T.share.titleTail }).catch(() => {}); };
+  const send = () => { if (link) navigator.share({ url: link, text: T.share.titleTail }).then(() => goal("share", { what: "link" }), () => {}); };
 
   return (
     <div className="panel">
@@ -192,6 +195,7 @@ export function DownloadPanel({ s, img, patch }: { s: CardState; img: Img; patch
       const page = s.dlWhat === "back" ? 0 : s.dlWhat === "both" ? 1 : -1;
       const link = spot && page >= 0 ? { page, ...spot } : undefined;
       await saveFiles(await buildFiles(itemsFor(s, img, DL.files), fmt, pdfKind(s.dlWhat), pdfName(s.dlWhat, DL.files), link));
+      goal("download", { what: s.dlWhat, format: fmt });
       setNote(DL.done(fmt));
     } catch (e) {
       setNote(DL.failed(e instanceof Error ? e.message : String(e)));
@@ -199,7 +203,7 @@ export function DownloadPanel({ s, img, patch }: { s: CardState; img: Img; patch
   };
   const send = async () => {
     try {
-      await shareFiles(await buildFiles(itemsFor(s, img, DL.files), "jpg", "card", DL.files.front), DL.shareText(SITE_URL));
+      if (await shareFiles(await buildFiles(itemsFor(s, img, DL.files), "jpg", "card", DL.files.front), DL.shareText(SITE_URL))) goal("share", { what: s.dlWhat });
     } catch (e) {
       setNote(DL.failed(e instanceof Error ? e.message : String(e)));
     }

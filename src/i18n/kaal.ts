@@ -162,4 +162,10 @@ export const kaal: Dict = {
   share: {
     titleTail: "Jańa jılıńız qutlı bolsın!",
   },
+  footer: {
+    // TODO: проверить носителем
+    stats: "Sayt statistika jıynaydı (Yandex Metrika).",
+    more: "Tolıǵıraq",
+    help: "Járdem",
+  },
 };

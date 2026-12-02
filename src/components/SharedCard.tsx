@@ -59,7 +59,7 @@ export default function SharedCard() {
         <LangSwitch />
         <p>{T.shared.title}</p>
       </header>
-      <section className="desk shared">
+      <section className="desk shared ym-hide-content">
         {broken ? (
           <p className="note warn" role="alert">{T.shared.broken}</p>
         ) : drawn ? (

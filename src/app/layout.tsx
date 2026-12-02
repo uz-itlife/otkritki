@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { ru } from "@/i18n/ru";
 import { LangProvider } from "@/i18n";
 import { SITE_URL } from "@/lib/site";
+import { Footer } from "@/components/Footer";
+import { Metrika } from "@/components/Metrika";
+import { Suspense } from "react";
 import "./globals.css";
 
 /* Canvas draws with the fonts' real family names ("Bad Script", "Marck Script"…),
@@ -28,7 +31,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href={FONTS} />
       </head>
-      <body><LangProvider>{children}</LangProvider></body>
+      <body>
+        <LangProvider>
+          {children}
+          <Footer />
+        </LangProvider>
+        <Suspense><Metrika /></Suspense>
+      </body>
     </html>
   );
 }

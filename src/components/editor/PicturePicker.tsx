@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { DEFAULTS, mk, render, type CardState } from "@/engine/postcard";
 import { findCard, type Manifest } from "@/lib/cards";
+import { goal } from "@/lib/metrika";
 import { useT } from "@/i18n";
 import { ru } from "@/i18n/ru";
 import type { Patch } from "./controls";
@@ -53,6 +54,7 @@ export function PicturePicker({ s, patch, ready, manifest, manifestError, own, s
   const current = s.src === "scene" ? "scene:" + s.scene : s.src;
 
   const pick = (key: string) => {
+    goal("picture", key.startsWith("scene:") ? { set: "drawn", id: key.slice(6) } : key === "own" ? { set: "own", id: "own" } : { set: s.picCat, id: key.slice(5) });
     if (key.startsWith("scene:")) patch({ scene: key.slice(6), src: "scene", title: keepTitle() });
     else if (key === "own") patch({ src: "own" });
     else {
@@ -66,7 +68,7 @@ export function PicturePicker({ s, patch, ready, manifest, manifestError, own, s
     const r = new FileReader();
     r.onload = () => {
       const im = new Image();
-      im.onload = () => { setOwn(im); patch({ src: "own", picCat: "own" }); };
+      im.onload = () => { setOwn(im); patch({ src: "own", picCat: "own" }); goal("picture", { set: "own", id: "own" }); };
       im.src = String(r.result);
     };
     r.readAsDataURL(f);

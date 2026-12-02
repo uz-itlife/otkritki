@@ -86,3 +86,6 @@ hr{border:0;border-top:1px solid var(--line);margin:2px 0}
 .desk.shared{min-height:50vh;align-content:center}
 .loading{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.flip-inner{transition:none}}
+.foot{max-width:1320px;margin:28px auto 8px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;font-size:13px;color:var(--muted)}
+.foot p{margin:0}
+.foot a{color:inherit}

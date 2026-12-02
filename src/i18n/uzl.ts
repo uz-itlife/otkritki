@@ -159,4 +159,9 @@ export const uzl: Dict = {
   share: {
     titleTail: "Yangi yilingiz muborak!",
   },
+  footer: {
+    stats: "Sayt statistika yig‘adi (Yandex Metrika).",
+    more: "Batafsil",
+    help: "Yordam",
+  },
 };

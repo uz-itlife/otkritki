@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { render, sanitize, type CardState } from "@/engine/postcard";
 import { imageFor } from "@/lib/cards";
 import { buildFiles, saveFiles } from "@/lib/download";
+import { goal } from "@/lib/metrika";
 import { useFontsReady } from "@/hooks/useFontsReady";
 import { FlipCard } from "@/components/FlipCard";
 import { FixedLang, LangSwitch, useT, type Locale } from "@/i18n";
@@ -51,6 +52,7 @@ function View({ state, ownUrl }: { state: Record<string, unknown>; ownUrl?: stri
     if (!got) return;
     try {
       await saveFiles(await buildFiles([[DL.files.spread, render.spread(got.st, got.img)]], "jpg", "spread", DL.files.spread));
+      goal("download", { what: "spread", format: "jpg" });
     } catch (e) {
       setNote(DL.failed(e instanceof Error ? e.message : String(e)));
     }
@@ -58,7 +60,7 @@ function View({ state, ownUrl }: { state: Record<string, unknown>; ownUrl?: stri
   const send = async () => {
     const url = location.href;
     if (navigator.share) {
-      await navigator.share({ url, text: T.share.titleTail }).catch(() => {});
+      await navigator.share({ url, text: T.share.titleTail }).then(() => goal("share", { what: "link" }), () => {});
       return;
     }
     try { await navigator.clipboard.writeText(url); setNote(T.editor.share.copied); } catch { setNote(url); }
@@ -71,7 +73,7 @@ function View({ state, ownUrl }: { state: Record<string, unknown>; ownUrl?: stri
         <LangSwitch />
         <p>{T.shared.title}</p>
       </header>
-      <section className="desk shared">
+      <section className="desk shared ym-hide-content">
         {drawn ? (
           <>
             <FlipCard front={drawn.front} back={drawn.back} portrait={drawn.port} />
@@ -92,6 +94,7 @@ function View({ state, ownUrl }: { state: Record<string, unknown>; ownUrl?: stri
 }
 
 export default function StoredCard({ lang, state, ownUrl }: { lang: Locale; state: Record<string, unknown>; ownUrl?: string }) {
+  useEffect(() => goal("link_open", { lang }), [lang]);
   return (
     <FixedLang lang={lang}>
       <View state={state} ownUrl={ownUrl} />

@@ -169,6 +169,11 @@ export const ru = {
   share: {
     titleTail: "С Новым годом!",
   },
+  footer: {
+    stats: "Сайт собирает статистику (Яндекс Метрика).",
+    more: "Подробнее",
+    help: "Помощь",
+  },
 };
 
 export type Dict = typeof ru;
