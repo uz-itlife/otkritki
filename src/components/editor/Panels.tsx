@@ -5,8 +5,8 @@ import { render, type CardState } from "@/engine/postcard";
 import { canRecord, recordFlip } from "@/lib/video";
 import { buildFiles, canShareFiles, saveBlob, saveFiles, shareFiles, type Format, type PdfKind } from "@/lib/download";
 import { SITE_URL } from "@/lib/site";
-import { encodeCard } from "@/lib/share";
-import { useT } from "@/i18n";
+import { langFromPreset } from "@/lib/cardMeta";
+import { useLang, useT } from "@/i18n";
 import { Sel, type Patch } from "./controls";
 
 type Img = HTMLImageElement | null;
@@ -59,49 +59,101 @@ export function VideoPanel({ s, img }: { s: CardState; img: Img }) {
   );
 }
 
-/** The whole card goes into the link's #hash; an uploaded picture can't, so it falls back to the drawn scene. */
-export function SharePanel({ s }: { s: CardState }) {
-  const SH = useT().editor.share;
+const jpegBlob = (c: HTMLCanvasElement, q: number) =>
+  new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error("jpeg"))), "image/jpeg", q));
+
+/** The link preview: the spread on the desk, 1200×630. */
+function previewCanvas(s: CardState, img: Img) {
+  const sp = render.spread(s, img);
+  const c = render.desk(s, 1200, 630);
+  const k = Math.min(1200 / sp.width, 630 / sp.height);
+  const w = sp.width * k, h = sp.height * k;
+  c.getContext("2d")!.drawImage(sp, (1200 - w) / 2, (630 - h) / 2, w, h);
+  return c;
+}
+
+/** The uploaded picture, at most 1600 px on the long side and under 2 MB. */
+async function ownJpeg(im: HTMLImageElement): Promise<Blob> {
+  const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight));
+  const c = document.createElement("canvas");
+  c.width = Math.round(im.naturalWidth * k);
+  c.height = Math.round(im.naturalHeight * k);
+  c.getContext("2d")!.drawImage(im, 0, 0, c.width, c.height);
+  for (const q of [0.88, 0.8, 0.7, 0.6, 0.5]) {
+    const b = await jpegBlob(c, q);
+    if (b.size <= 2 * 1024 * 1024) return b;
+  }
+  throw new Error("big");
+}
+
+/** Saves the card on the site (90 days) and gives a short /c/<id> link. */
+export function SharePanel({ s, img }: { s: CardState; img: Img }) {
+  const T = useT();
+  const SH = T.editor.share;
+  const { lang: ui } = useLang();
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
+  const [failed, setFailed] = useState(false);
   const [link, setLink] = useState<string | null>(null);
-  const own = s.src === "own";
+  const canShare = useCanShareLink();
 
-  const share = async () => {
+  const save = async () => {
     setBusy(true);
+    setFailed(false);
     setLink(null);
+    setStatus(SH.saving);
     try {
-      const st: CardState = own ? { ...s, src: "scene", picCat: "drawn" } : s;
-      const url = `${location.origin}/c#${await encodeCard(st)}`;
-      try {
-        await navigator.clipboard.writeText(url);
-        setStatus(SH.copied);
-      } catch {
-        setLink(url);
-        setStatus(SH.manual);
-      }
-    } catch {
-      setStatus(SH.failed);
+      const lang = langFromPreset(s.preset, ui);
+      const form = new FormData();
+      form.set("state", JSON.stringify(s));
+      form.set("lang", lang);
+      form.set("preview", await jpegBlob(previewCanvas(s, img), 0.85), "preview.jpg");
+      if (s.src === "own" && img) form.set("own", await ownJpeg(img), "own.jpg");
+      const r = await fetch("/api/cards", { method: "POST", body: form });
+      const out = (await r.json().catch(() => ({}))) as { url?: string; error?: string };
+      if (!r.ok || !out.url) throw new Error(out.error || String(r.status));
+      setLink(out.url);
+      setStatus("");
+    } catch (e) {
+      setFailed(true);
+      setStatus(`${SH.failed} ${e instanceof Error && e.message.length > 3 ? e.message : ""}`.trim());
     } finally {
       setBusy(false);
     }
   };
 
+  const copy = async () => {
+    if (!link) return;
+    try { await navigator.clipboard.writeText(link); setStatus(SH.copied); } catch { setStatus(SH.manual); }
+  };
+  const send = () => { if (link) navigator.share({ url: link, text: T.share.titleTail }).catch(() => {}); };
+
   return (
     <div className="panel">
       <h2>{SH.title}</h2>
-      <p className="note">{SH.note}</p>
-      {own && <p className="note warn">{SH.ownWarn}</p>}
       <div className="acts">
-        <button type="button" className="btn solid" disabled={busy} onClick={share}>{SH.get}</button>
-        <span className="note" aria-live="polite">{status}</span>
+        <button type="button" className="btn solid" disabled={busy} onClick={save}>{busy ? SH.saving : failed ? SH.retry : SH.get}</button>
       </div>
       {link && (
-        <input type="text" readOnly value={link} aria-label={SH.field} autoFocus
-          onFocus={(e) => e.currentTarget.select()} />
+        <>
+          <input type="text" readOnly value={link} aria-label={SH.field} onFocus={(e) => e.currentTarget.select()} />
+          <div className="acts">
+            <button type="button" className="btn" onClick={copy}>{SH.copy}</button>
+            {canShare && <button type="button" className="btn solid" onClick={send}>{T.editor.download.send}</button>}
+          </div>
+        </>
       )}
+      <p className={failed ? "note warn" : "note"} aria-live="polite">{status}</p>
+      <p className="note">{SH.note}</p>
     </div>
   );
+}
+
+function useCanShareLink() {
+  const [ok, setOk] = useState(false);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setOk(typeof navigator !== "undefined" && !!navigator.share), []);
+  return ok;
 }
 
 type Files = ReturnType<typeof useT>["editor"]["download"]["files"];

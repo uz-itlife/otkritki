@@ -30,11 +30,24 @@ export function LangProvider({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (find(saved)) setLangState(saved as Locale);
   }, []);
-  useEffect(() => { document.documentElement.lang = find(lang)!.html; }, [lang]);
+  useEffect(() => { if (!document.documentElement.dataset.fixedLang) document.documentElement.lang = find(lang)!.html; }, [lang]);
   const setLang = useCallback((l: Locale) => {
     setLangState(l);
     try { localStorage.setItem(KEY, l); } catch { /* storage blocked */ }
   }, []);
+  return <Ctx.Provider value={{ lang, setLang }}>{children}</Ctx.Provider>;
+}
+
+/** A page in a set language (a stored card opens in its own language); the switch still works, but isn't saved. */
+export function FixedLang({ lang: start, children }: { lang: Locale; children: ReactNode }) {
+  const [lang, setLang] = useState<Locale>(start);
+  /* Set before the outer LangProvider's effect, which then leaves <html lang> alone. */
+  useEffect(() => {
+    const h = document.documentElement;
+    h.dataset.fixedLang = "1";
+    h.lang = find(lang)!.html;
+    return () => { delete h.dataset.fixedLang; };
+  }, [lang]);
   return <Ctx.Provider value={{ lang, setLang }}>{children}</Ctx.Provider>;
 }
 

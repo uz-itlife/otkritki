@@ -137,12 +137,15 @@ export const kaal: Dict = {
     },
     share: {
       title: "Ashıqxat siltemesi",
-      note: "Ashıqxat tolıǵı menen siltemeniń ishinde saqlanadı. Onı Telegram yamasa WhatsApp arqalı jiberiń: alıwshı ashıqxattı kóredi hám onı awdara aladı.",
+      // TODO: проверить носителем
+      note: "Ashıqxat saytta 90 kún saqlanadı. Onı siltemesi bar hár bir adam kóredi",
+      saving: "Saqlanbaqta…",
+      copy: "Kóshiriw",
+      retry: "Jáne urınıp kóriw",
       get: "Silteme alıw",
       copied: "Silteme kóshirildi. Onı xabarǵa qoyıń.",
       manual: "Kóshirip bolmadı. Siltemeni belgilep, ózińiz kóshiriń.",
       failed: "Siltemeni jıynap bolmadı.",
-      ownWarn: "Óz súwretińiz siltemege kirmeydi: alıwshı onıń ornına sızılǵan kórinisti kóredi.",
       field: "Ashıqxat siltemesi",
     },
   },
@@ -152,5 +155,11 @@ export const kaal: Dict = {
     loading: "Ashıqxat ashılmaqta…",
     broken: "Silteme buzılǵan yamasa tolıq emes. Onı qaytadan tolıq jiberiwin sorań.",
     make: "Óz ashıqxatıńızdı jasań",
+    // TODO: проверить носителем
+    missing: "Ashıqxat tabılmadı",
+    missingNote: "Múmkin, silteme tolıq emes yamasa ashıqxatqa 90 kúnnen asqan.",
+  },
+  share: {
+    titleTail: "Jańa jılıńız qutlı bolsın!",
   },
 };

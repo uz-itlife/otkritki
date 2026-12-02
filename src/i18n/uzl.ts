@@ -136,12 +136,14 @@ export const uzl: Dict = {
     },
     share: {
       title: "Tabriknoma havolasi",
-      note: "Tabriknoma to‘liq havolaning ichida saqlanadi. Uni Telegram yoki WhatsApp orqali yuboring: oluvchi tabriknomani ko‘radi va uni ag‘dara oladi.",
+      note: "Tabriknoma saytda 90 kun saqlanadi. Uni havolasi bor har bir kishi ko‘radi",
+      saving: "Saqlanmoqda…",
+      copy: "Nusxalash",
+      retry: "Yana urinib ko‘rish",
       get: "Havolani olish",
       copied: "Havola nusxalandi. Uni xabarga qo‘ying.",
       manual: "Nusxalab bo‘lmadi. Havolani belgilab, o‘zingiz nusxalang.",
       failed: "Havolani yig‘ib bo‘lmadi.",
-      ownWarn: "O‘z rasmingiz havolaga kirmaydi: oluvchi uning o‘rniga chizilgan manzarani ko‘radi.",
       field: "Tabriknoma havolasi",
     },
   },
@@ -151,5 +153,10 @@ export const uzl: Dict = {
     loading: "Tabriknoma ochilmoqda…",
     broken: "Havola buzilgan yoki to‘liq emas. Uni qaytadan to‘liq yuborishlarini so‘rang.",
     make: "O‘z tabriknomangizni yarating",
+    missing: "Tabriknoma topilmadi",
+    missingNote: "Ehtimol, havola to‘liq emas yoki tabriknomaga 90 kundan oshgan.",
+  },
+  share: {
+    titleTail: "Yangi yilingiz muborak!",
   },
 };

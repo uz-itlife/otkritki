@@ -92,7 +92,7 @@ export default function Editor() {
         <EditorForm s={s} patch={patch} ready={ready} manifest={manifest} manifestError={manifestError} own={own} setOwn={setOwn} />
         <section className="desk">
           <Preview s={s} img={img} enabled={ready && imgReady} />
-          {s.tab === "full" && <SharePanel s={s} />}
+          {s.tab === "full" && <SharePanel s={s} img={img} />}
           {s.tab === "full" && <VideoPanel s={s} img={img} />}
           <DownloadPanel s={s} img={img} patch={patch} />
         </section>
