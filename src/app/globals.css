@@ -1,17 +1,17 @@
-/* Styles ported from prototype/novogodnyaya-pochta.html.
-   Layout: workbench — form column on the left, the postcard on a desk on the right. */
+/* Hallmark · shape: kept (workbench: form beside the postcard) · genre: editorial · theme: Loom (deal 1/3, seed new-year-postcard-maker-95c3·5ff1a04c·2026-12-05·r0) · redesign: full
+ * hero: none (app screen) · nav: edge-aligned wordmark, help and language over an ink rule · footer: one ruled line · imagery: the product (the postcard canvas) · signature: the postcard on a sand desk, sticky beside the form · loom: ecru
+ * axes: light/roman-serif/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P2 H- E2 S2 R2 V2 · weakest: the editor's long form, ruled into fieldsets so the eye finds each step */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* Old names, kept while the components move to the Loom tokens. */
 :root{
-  --bg:#e7edf3; --surface:#f9fbfd; --fg:#1c2632; --muted:#5a6a7b; --line:#c8d4e1;
-  --ink:#2747b8; --red:#b8322b; --desk:#d5dee8;
-  --f-display:"Marck Script","Bad Script",cursive;
-  --f-body:"PT Sans",system-ui,sans-serif;
+  --bg:var(--color-paper); --surface:var(--color-paper); --fg:var(--color-ink); --muted:var(--color-muted); --line:var(--color-rule);
+  --ink:var(--color-accent); --red:var(--color-error); --desk:var(--color-paper-2);
+  --f-display:var(--font-display);
+  --f-body:var(--font-body);
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#11171f; --surface:#19212b; --fg:#e4ebf3; --muted:#93a3b5; --line:#2b3745;
-  --ink:#8fa6ff; --red:#ff806f; --desk:#0c1117; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#11171f; --surface:#19212b; --fg:#e4ebf3; --muted:#93a3b5; --line:#2b3745;
-  --ink:#8fa6ff; --red:#ff806f; --desk:#0c1117; color-scheme:dark}
 [hidden]{display:none!important}
 html,body{background:var(--bg);color:var(--fg)}
 body{font-family:var(--f-body);font-size:15px;line-height:1.45;margin:0;

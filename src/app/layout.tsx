@@ -5,12 +5,17 @@ import { SITE_URL } from "@/lib/site";
 import { Footer } from "@/components/Footer";
 import { Metrika } from "@/components/Metrika";
 import { Suspense } from "react";
+import { EB_Garamond, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 
 /* Canvas draws with the fonts' real family names ("Bad Script", "Marck Script"…),
    so they come from Google Fonts as is; next/font would rename them. */
 const FONTS =
   "https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Bad+Script&family=Caveat:wght@500&family=Comforter&family=Great+Vibes&family=Kelly+Slab&family=Kurale&family=Lobster&family=Marck+Script&family=Neucha&family=PT+Sans:wght@400;700&family=PT+Serif:ital,wght@1,700&family=Pacifico&family=Pangolin&family=Ruslan+Display&family=Shantell+Sans&display=swap";
+
+/* Interface faces (not drawn on canvas, so next/font may rename them); both cover Karakalpak and Uzbek letters. */
+const display = EB_Garamond({ weight: "400", subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"], variable: "--font-garamond", display: "swap" });
+const body = Source_Sans_3({ weight: ["400", "500"], subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"], variable: "--font-source", display: "swap" });
 
 const SITE_TITLE = "Новогодняя почта — открытка за 2 минуты";
 const OG_IMAGE = { url: "/og.jpg", width: 1200, height: 630, alt: SITE_TITLE };
@@ -25,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru">
+    <html lang="ru" className={`${display.variable} ${body.variable}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
