@@ -1,5 +1,6 @@
 import { SITE_URL } from "../lib/site";
 import { BACK_RENDER, BACKS } from "./backs";
+import { ORN_FRAMES, frontBand, ornFrontFrame } from "./ornaments";
 export { BACKS, NIGHT_INKS } from "./backs";
 // Canvas engine for the postcards. Ported from the single-file prototype.
 // Every render function reads the module-level state S / IMG; call through `withState`.
@@ -383,6 +384,7 @@ function frame(x,W,H,rng){
         const gl=x.createRadialGradient(px,py+12,2,px,py+12,30); gl.addColorStop(0,c+"aa"); gl.addColorStop(1,c+"00"); x.fillStyle=gl; x.fillRect(px-30,py-18,60,60);
         x.fillStyle=c; x.beginPath(); x.ellipse(px,py+12,8,13,0,0,7); x.fill(); x.fillStyle="#444"; x.fillRect(px-5,py-2,10,6); } }
     x.restore(); }
+  else if(ORN_FRAMES.includes(f)) ornFrontFrame(kit(),f,x,W,H);
 }
 function titlePaint(x,box){
   const c=S.titleColor;
@@ -397,7 +399,7 @@ function drawTitle(x,W,H){
   const pos=S.titlePos, side=/left|right/.test(pos);
   const maxW=side?W*.55:W*.86;
   while(x.measureText(t).width>maxW && size>28){ size-=4; setF(); }
-  const tw=x.measureText(t).width, pad=(S.frame==="white"||S.frame==="gold"?70:40)+(S.frame==="garland"&&pos.startsWith("top")?60:0);
+  const tw=x.measureText(t).width, pad=(ORN_FRAMES.includes(S.frame)?frontBand(W,H)+30:S.frame==="white"||S.frame==="gold"?70:40)+(S.frame==="garland"&&pos.startsWith("top")?60:0);
   const cx=pos.endsWith("left")?pad+tw/2:pos.endsWith("right")?W-pad-tw/2:W/2;
   const cy=pos.startsWith("top")?pad+size*.85:pos.startsWith("bottom")?H-pad-size*.15:H/2+size*.3;
   const fill=titlePaint(x,{y0:cy-size,y1:cy+size*.2});

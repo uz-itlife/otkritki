@@ -69,7 +69,7 @@ export const uzc: Dict = {
       titleSize: "Ёзув ўлчами",
       titleColor: "Ёзув ранги",
       frame: "Рамка",
-      frameOpts: [["none", "Рамкасиз"], ["white", "Оқ ҳошия"], ["gold", "Тилла ранг"], ["flakes", "Бурчакларда қор парчалари"], ["garland", "Гирлянда"]] as Opt[],
+      frameOpts: [["none", "Рамкасиз"], ["white", "Оқ ҳошия"], ["gold", "Тилла ранг"], ["flakes", "Бурчакларда қор парчалари"], ["garland", "Гирлянда"], ["ramhorn", "Қошқар мүйиз"], ["stitch", "Кашта"], ["geo", "Қора нақш"]] as Opt[],
     },
     spread: {
       legend: "Ёйма ва видео",

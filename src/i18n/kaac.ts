@@ -69,7 +69,7 @@ export const kaac: Dict = {
       titleSize: "Жазыў өлшеми",
       titleColor: "Жазыў реңи",
       frame: "Рамка",
-      frameOpts: [["none", "Рамкасыз"], ["white", "Ақ жийек"], ["gold", "Алтын рең"], ["flakes", "Мүйешлерде қар ушқынлары"], ["garland", "Гирлянда"]] as Opt[],
+      frameOpts: [["none", "Рамкасыз"], ["white", "Ақ жийек"], ["gold", "Алтын рең"], ["flakes", "Мүйешлерде қар ушқынлары"], ["garland", "Гирлянда"], ["ramhorn", "Қошқар мүйиз"], ["stitch", "Кесте"], ["geo", "Қара нағыс"]] as Opt[], // TODO: проверить носителем
     },
     spread: {
       legend: "Жайма ҳәм видео",

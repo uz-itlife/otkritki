@@ -69,7 +69,7 @@ export const uzl: Dict = {
       titleSize: "Yozuv o‘lchami",
       titleColor: "Yozuv rangi",
       frame: "Ramka",
-      frameOpts: [["none", "Ramkasiz"], ["white", "Oq hoshiya"], ["gold", "Tilla rang"], ["flakes", "Burchaklarda qor parchalari"], ["garland", "Girlyanda"]] as Opt[],
+      frameOpts: [["none", "Ramkasiz"], ["white", "Oq hoshiya"], ["gold", "Tilla rang"], ["flakes", "Burchaklarda qor parchalari"], ["garland", "Girlyanda"], ["ramhorn", "Қошқар мүйиз"], ["stitch", "Kashta"], ["geo", "Qora naqsh"]] as Opt[],
     },
     spread: {
       legend: "Yoyma va video",

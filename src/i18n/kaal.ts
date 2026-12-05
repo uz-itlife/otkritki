@@ -69,7 +69,7 @@ export const kaal: Dict = {
       titleSize: "Jazıw ólshemi",
       titleColor: "Jazıw reńi",
       frame: "Ramka",
-      frameOpts: [["none", "Ramkasız"], ["white", "Aq jiyek"], ["gold", "Altın reń"], ["flakes", "Múyeshlerde qar ushqınları"], ["garland", "Girlyanda"]] as Opt[],
+      frameOpts: [["none", "Ramkasız"], ["white", "Aq jiyek"], ["gold", "Altın reń"], ["flakes", "Múyeshlerde qar ushqınları"], ["garland", "Girlyanda"], ["ramhorn", "Қошқар мүйиз"], ["stitch", "Keste"], ["geo", "Qara naǵıs"]] as Opt[], // TODO: проверить носителем
     },
     spread: {
       legend: "Jayma hám video",

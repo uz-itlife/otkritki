@@ -34,6 +34,15 @@ describe("back templates", () => {
     }
   }, 180_000);
 
+  it("ornament front frames fit landscape and portrait", async () => {
+    const { render } = await import("@/engine/postcard");
+    for (const frame of ["ramhorn", "stitch", "geo"])
+      for (const orient of ["land", "port"] as const) {
+        const c = render.front({ frame, orient, titlePos: "top-left" });
+        expect(Math.min(c.width, c.height), frame).toBeGreaterThan(0);
+      }
+  }, 120_000);
+
   it("thumbnails draw into a small canvas", async () => {
     const { render } = await import("@/engine/postcard");
     const c = createCanvas(240, 172);

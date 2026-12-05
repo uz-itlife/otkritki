@@ -82,7 +82,7 @@ export const ru = {
       titleSize: "Размер надписи",
       titleColor: "Цвет надписи",
       frame: "Рамка",
-      frameOpts: [["none", "Без рамки"], ["white", "Белые поля"], ["gold", "Золотая"], ["flakes", "Снежинки по углам"], ["garland", "Гирлянда"]] as Opt[],
+      frameOpts: [["none", "Без рамки"], ["white", "Белые поля"], ["gold", "Золотая"], ["flakes", "Снежинки по углам"], ["garland", "Гирлянда"], ["ramhorn", "Қошқар мүйиз"], ["stitch", "Вышивка"], ["geo", "Чёрный орнамент"]] as Opt[],
     },
     spread: {
       legend: "Разворот и видео",
