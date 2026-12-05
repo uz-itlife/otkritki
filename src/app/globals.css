@@ -111,10 +111,17 @@ hr{border:0;border-top:1px solid var(--color-rule);margin:var(--space-3xs) 0}
 .foot a:hover{color:var(--color-accent)}
 .help-link{display:inline-flex;align-items:center;min-height:var(--tap);font-weight:500;color:var(--color-ink);text-decoration:underline 2px;text-underline-offset:5px;transition:text-decoration-color var(--dur-short) var(--ease-out)}
 .help-link:hover{text-decoration-color:var(--color-accent)}
-.doc{max-width:65ch;width:100%;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,4vw,32px);box-sizing:border-box;font-size:16px;line-height:1.55}
-.doc h2{font-family:var(--f-display);font-weight:400;font-size:clamp(30px,5vw,40px);color:var(--red);margin:0 0 8px}
-.doc h3{font-size:19px;margin:28px 0 8px;scroll-margin-top:16px}
-.doc p,.doc ul,.doc ol{margin:0 0 10px}
-.doc li{margin-bottom:6px}
-.doc a:not(.btn){color:var(--ink)}
-.doc nav ul{padding-left:20px}
+/* Help and privacy: a ruled article in a reading column. */
+.doc{max-width:68ch;width:100%;font-size:var(--text-md);line-height:1.6;overflow-wrap:anywhere}
+.doc h2{font-size:var(--text-section);line-height:1.04;letter-spacing:var(--tracking-display);color:var(--color-ink);margin:0 0 var(--space-lg)}
+.doc h3{font-family:var(--font-body);font-weight:500;font-size:var(--text-title);line-height:1.25;margin:var(--space-xl) 0 var(--space-sm);padding-top:var(--space-md);border-top:1px solid var(--color-rule);scroll-margin-top:var(--space-md);max-width:none}
+.doc p,.doc ul,.doc ol{margin:0 0 var(--space-sm)}
+.doc li{margin-bottom:var(--space-xs)}
+.doc a:not(.btn){color:var(--color-ink);text-decoration-thickness:1px;text-underline-offset:3px}
+.doc a:not(.btn):hover{color:var(--color-accent)}
+.doc nav ul{list-style:none;padding:0;border-top:var(--rule-ink) solid var(--color-rule-ink)}
+.doc nav li{margin:0;border-bottom:1px solid var(--color-rule)}
+.doc nav a:not(.btn){display:flex;align-items:center;min-height:var(--tap);text-decoration:none;font-weight:500}
+/* The 404 page and a missing card: the heading, one line, one way back. */
+.lost{display:grid;gap:var(--space-md);justify-items:start;padding-block:var(--space-2xl)}
+.lost h2,.desk.shared h2{font-size:var(--text-section);line-height:1.04;margin:0}
