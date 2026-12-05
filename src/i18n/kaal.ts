@@ -25,6 +25,11 @@ export const kaal: Dict = {
       heart: "Júrekshe",
       prefixes: ru.editor.greeting.prefixes,
     },
+    backs: {
+      legend: "Arqa tárepiniń bezegi", // TODO: проверить носителем
+      aria: "Arqa tárep: ", // TODO: проверить носителем
+      names: { classic: "Sovet klassikası", card60: "60-jıllardıń pochta kartochkası", minimal: "Minimalizm", garland: "Archa girlyandası", ornament: "Shıǵıs naǵısı", night: "Bayram túni", letter: "Mánzilsiz xat", kraft: "Kraft «Avia»", ramhorn: "Қошқар мүйиз", stitch: "Keste", geo: "Qara naǵıs" } as Record<string, string>, // TODO: проверить носителем
+    },
     address: {
       legend: "Mánzil hám marka",
       to: "Kimge",
@@ -38,6 +43,7 @@ export const kaal: Dict = {
       stampLabels: ru.editor.address.stampLabels,
       postmark: "Shtamp",
       pmDate: "Shtamptaǵı sáne",
+      noAddr: "Bul úlgide mánzil joq", // TODO: проверить носителем
     },
     front: {
       legend: "Aldı tárepi",
@@ -97,7 +103,7 @@ export const kaal: Dict = {
     },
     names: {
       hands: { "Bad Script": "Mektep", "Marck Script": "Qıya", Caveat: "Tez", Neucha: "Baspa háripler", Pangolin: "Balalarsha", "Amatic SC": "Jińishke", "Great Vibes": "Monogramma", Comforter: "Erkin sızıq", "Shantell Sans": "Flomaster", Kurale: "Tártipli" },
-      inks: { "#2747b8": "Kók", "#4b3aa8": "Fiolet", "#22252b": "Qara", "#b3262b": "Qızıl", "#1f6b4a": "Jasıl", "#127a8a": "Pirúza", "#6b4226": "Sepiya", "#a8842a": "Altın" },
+      inks: { "#2747b8": "Kók", "#4b3aa8": "Fiolet", "#22252b": "Qara", "#b3262b": "Qızıl", "#1f6b4a": "Jasıl", "#127a8a": "Pirúza", "#6b4226": "Sepiya", "#a8842a": "Altın", "#f3e7c4": "Aqshıl", "#ffffff": "Aq" }, // TODO: проверить носителем
       tcolors: { "#d23a63": "Malina", "#c62828": "Qızıl", gold: "Altın", silver: "Gúmis", "#2e86c9": "Kógildir", "#1f4e9e": "Kók", "#2f6b3f": "Arsha jasıl", "#6a3fa0": "Fiolet", "#e8711a": "Mandarin", "#ffffff": "Aq" },
       stamps: ["Arsha", "Qar ushqını", "Qar adam", "Saat", "Arsha oyınshıǵı", "Sıylıq", "Juldız", "Ay", "Qońıraw", "Sham"],
     },

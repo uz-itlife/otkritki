@@ -37,6 +37,11 @@ export const ru = {
         "Húrmet penen,", "Ҳүрмет пенен,", "Súyispenshilik penen,",
       ],
     },
+    backs: {
+      legend: "Оформление оборота",
+      aria: "Оборот: ",
+      names: {} as Record<string, string>,
+    },
     address: {
       legend: "Адрес и марка",
       to: "Кому",
@@ -51,6 +56,7 @@ export const ru = {
       stampLabels: ["ПОЧТА", "POCHTA", "ПОЧТА СССР", "С НОВЫМ ГОДОМ", "YANGI YIL"],
       postmark: "Штемпель",
       pmDate: "Дата на штемпеле",
+      noAddr: "В этом шаблоне адреса нет",
     },
     front: {
       legend: "Лицевая сторона",

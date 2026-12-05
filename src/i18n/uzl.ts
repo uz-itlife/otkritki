@@ -25,6 +25,11 @@ export const uzl: Dict = {
       heart: "Yurakcha",
       prefixes: ru.editor.greeting.prefixes,
     },
+    backs: {
+      legend: "Orqa tomon bezagi",
+      aria: "Orqa tomon: ",
+      names: { classic: "Sovet klassikasi", card60: "60-yillar pochta kartochkasi", minimal: "Minimalizm", garland: "Archa girlyandasi", ornament: "Sharqona naqsh", night: "Bayram kechasi", letter: "Manzilsiz maktub", kraft: "Kraft «Avia»", ramhorn: "Қошқар мүйиз", stitch: "Kashta", geo: "Qora naqsh" } as Record<string, string>,
+    },
     address: {
       legend: "Manzil va marka",
       to: "Kimga",
@@ -38,6 +43,7 @@ export const uzl: Dict = {
       stampLabels: ru.editor.address.stampLabels,
       postmark: "Shtamp",
       pmDate: "Shtampdagi sana",
+      noAddr: "Bu shablonda manzil yo‘q",
     },
     front: {
       legend: "Old tomoni",
@@ -97,7 +103,7 @@ export const uzl: Dict = {
     },
     names: {
       hands: { "Bad Script": "Maktab", "Marck Script": "Qiya", Caveat: "Tez", Neucha: "Bosma harflar", Pangolin: "Bolalarcha", "Amatic SC": "Ingichka", "Great Vibes": "Monogramma", Comforter: "Erkin chiziq", "Shantell Sans": "Flomaster", Kurale: "Tartibli" },
-      inks: { "#2747b8": "Ko‘k", "#4b3aa8": "Binafsha", "#22252b": "Qora", "#b3262b": "Qizil", "#1f6b4a": "Yashil", "#127a8a": "Feruza", "#6b4226": "Sepiya", "#a8842a": "Tilla" },
+      inks: { "#2747b8": "Ko‘k", "#4b3aa8": "Binafsha", "#22252b": "Qora", "#b3262b": "Qizil", "#1f6b4a": "Yashil", "#127a8a": "Feruza", "#6b4226": "Sepiya", "#a8842a": "Tilla", "#f3e7c4": "Och", "#ffffff": "Oq" },
       tcolors: { "#d23a63": "Malina", "#c62828": "Qizil", gold: "Tilla", silver: "Kumush", "#2e86c9": "Havorang", "#1f4e9e": "Ko‘k", "#2f6b3f": "Archa yashil", "#6a3fa0": "Binafsha", "#e8711a": "Mandarin", "#ffffff": "Oq" },
       stamps: ["Archa", "Qor parchasi", "Qor odam", "Soat", "Archa o‘yinchog‘i", "Sovg‘a", "Yulduz", "Oy", "Qo‘ng‘iroq", "Sham"],
     },

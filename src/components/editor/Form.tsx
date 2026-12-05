@@ -1,10 +1,11 @@
 "use client";
 
-import { HANDS, INKS, LANGS, TCOLORS, type CardState, type Tab } from "@/engine/postcard";
+import { HANDS, INKS, LANGS, NIGHT_INKS, TCOLORS, type CardState, type Tab } from "@/engine/postcard";
 import type { Manifest } from "@/lib/cards";
 import { goal } from "@/lib/metrika";
 import { useT } from "@/i18n";
 import { Area, Check, Range, Sel, Stamps, Swatches, Text, type Patch } from "./controls";
+import { BackPicker } from "./BackPicker";
 import { PicturePicker } from "./PicturePicker";
 
 const shown = (tab: Tab, ...tabs: Tab[]) => !tabs.includes(tab);
@@ -65,10 +66,17 @@ export function EditorForm(props: Props) {
 
       <fieldset hidden={shown(s.tab, "back", "full")}>
         <hr />
+        <legend>{E.backs.legend}</legend>
+        <BackPicker s={s} patch={patch} ready={ready} />
+      </fieldset>
+
+      <fieldset hidden={shown(s.tab, "back", "full")}>
+        <hr />
         <legend>{E.address.legend}</legend>
         <Text k="to" label={E.address.to} {...f} />
         <Area k="addr" label={E.address.addr} className="short" placeholder={E.address.addrPh} {...f} />
         <Text k="zip" label={E.address.zip} inputMode="numeric" maxLength={6} placeholder={E.address.zipPh} {...f} />
+        {s.back === "letter" && <p className="note">{E.address.noAddr}</p>}
         <Stamps s={s} patch={patch} ready={ready} />
         <Sel k="stampLabel" label={E.address.stampLabel} opts={E.address.stampLabels} {...f} />
         <div className="row">
@@ -132,7 +140,7 @@ export function EditorForm(props: Props) {
         <legend>{E.hand.legend}</legend>
         <Sel k="font" label={E.hand.font} opts={HANDS.map((h) => [h.f, N.hands[h.f] ?? h.n] as const)} {...f} />
         <Range k="hand" label={E.hand.size} min={75} max={130} {...f} />
-        <Swatches label={E.hand.ink} list={INKS.map(([v, n]) => [v, N.inks[v] ?? n])} value={s.ink} onPick={(v) => patch({ ink: v })} />
+        <Swatches label={E.hand.ink} list={(s.back === "night" ? [...INKS, ...NIGHT_INKS] : INKS).map(([v, n]) => [v, N.inks[v] ?? n])} value={s.ink} onPick={(v) => patch({ ink: v })} />
         <button type="button" className="btn" onClick={() => patch({ seed: (s.seed * 7 + 13) % 9973 })}>{E.hand.reseed}</button>
       </fieldset>
     </form>

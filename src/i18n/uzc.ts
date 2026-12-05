@@ -25,6 +25,11 @@ export const uzc: Dict = {
       heart: "Юракча",
       prefixes: ru.editor.greeting.prefixes,
     },
+    backs: {
+      legend: "Орқа томон безаги",
+      aria: "Орқа томон: ",
+      names: { classic: "Совет классикаси", card60: "60-йиллар почта карточкаси", minimal: "Минимализм", garland: "Арча гирляндаси", ornament: "Шарқона нақш", night: "Байрам кечаси", letter: "Манзилсиз мактуб", kraft: "Крафт «Авиа»", ramhorn: "Қошқар мүйиз", stitch: "Кашта", geo: "Қора нақш" } as Record<string, string>,
+    },
     address: {
       legend: "Манзил ва марка",
       to: "Кимга",
@@ -38,6 +43,7 @@ export const uzc: Dict = {
       stampLabels: ru.editor.address.stampLabels,
       postmark: "Штамп",
       pmDate: "Штампдаги сана",
+      noAddr: "Бу шаблонда манзил йўқ",
     },
     front: {
       legend: "Олд томони",
@@ -97,7 +103,7 @@ export const uzc: Dict = {
     },
     names: {
       hands: { "Bad Script": "Мактаб", "Marck Script": "Қия", Caveat: "Тез", Neucha: "Босма ҳарфлар", Pangolin: "Болаларча", "Amatic SC": "Ингичка", "Great Vibes": "Монограмма", Comforter: "Эркин чизиқ", "Shantell Sans": "Фломастер", Kurale: "Тартибли" },
-      inks: { "#2747b8": "Кўк", "#4b3aa8": "Бинафша", "#22252b": "Қора", "#b3262b": "Қизил", "#1f6b4a": "Яшил", "#127a8a": "Феруза", "#6b4226": "Сепия", "#a8842a": "Тилла" },
+      inks: { "#2747b8": "Кўк", "#4b3aa8": "Бинафша", "#22252b": "Қора", "#b3262b": "Қизил", "#1f6b4a": "Яшил", "#127a8a": "Феруза", "#6b4226": "Сепия", "#a8842a": "Тилла", "#f3e7c4": "Оч", "#ffffff": "Оқ" },
       tcolors: { "#d23a63": "Малина", "#c62828": "Қизил", gold: "Тилла", silver: "Кумуш", "#2e86c9": "Ҳаворанг", "#1f4e9e": "Кўк", "#2f6b3f": "Арча яшил", "#6a3fa0": "Бинафша", "#e8711a": "Мандарин", "#ffffff": "Оқ" },
       stamps: ["Арча", "Қор парчаси", "Қор одам", "Соат", "Арча ўйинчоғи", "Совға", "Юлдуз", "Ой", "Қўнғироқ", "Шам"],
     },
