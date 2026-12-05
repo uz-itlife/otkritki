@@ -19,7 +19,7 @@
   --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-ink: 2px;
   --shadow-card: none;
   --tracking-display: -0.01em; --display-weight: 400;
-  --color-field: oklch(55% 0.014 62); --color-warn: var(--color-error); --color-screen: oklch(21% 0.012 60);
+  --color-field: oklch(55% 0.014 62); --color-warn: var(--color-error); --color-screen: oklch(21% 0.012 60); --color-screen-ink: oklch(95.5% 0.014 85);
   --outline-object: color-mix(in oklab, var(--color-ink) 12%, transparent);
   --tap: 44px;
 }
