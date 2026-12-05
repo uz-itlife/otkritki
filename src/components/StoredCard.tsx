@@ -8,7 +8,8 @@ import { buildFiles, saveFiles } from "@/lib/download";
 import { goal } from "@/lib/metrika";
 import { useFontsReady } from "@/hooks/useFontsReady";
 import { FlipCard } from "@/components/FlipCard";
-import { FixedLang, LangSwitch, useT, type Locale } from "@/i18n";
+import { SiteHeader } from "@/components/SiteHeader";
+import { FixedLang, useT, type Locale } from "@/i18n";
 
 type Drawn = { front: string; back: string; port: boolean };
 
@@ -68,11 +69,7 @@ function View({ state, ownUrl }: { state: Record<string, unknown>; ownUrl?: stri
 
   return (
     <div className="wrap">
-      <header>
-        <h1><Link href="/">{T.editor.title}</Link></h1>
-        <LangSwitch />
-        <p>{T.shared.title}</p>
-      </header>
+      <SiteHeader lead={T.shared.title} />
       <section className="desk shared ym-hide-content">
         {drawn ? (
           <>

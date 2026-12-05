@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { DEFAULTS, sanitize, type CardState, type Tab } from "@/engine/postcard";
 import { imageFor, loadManifest, type Manifest } from "@/lib/cards";
 import { useFontsReady } from "@/hooks/useFontsReady";
-import { LangSwitch, useT } from "@/i18n";
+import { useT } from "@/i18n";
+import { SiteHeader } from "./SiteHeader";
 import { EditorForm } from "./editor/Form";
 import { Preview } from "./editor/Preview";
 import { DownloadPanel, SharePanel, VideoPanel } from "./editor/Panels";
@@ -76,12 +76,7 @@ export default function Editor() {
 
   return (
     <div className="wrap">
-      <header>
-        <h1><Link href="/">{E.title}</Link></h1>
-        <Link className="help-link" href="/help">{D.footer.help}</Link>
-        <LangSwitch />
-        <p>{E.lead}</p>
-      </header>
+      <SiteHeader lead={E.lead} help />
 
       <div className="tabs" role="tablist">
         {TABS.map((id) => (

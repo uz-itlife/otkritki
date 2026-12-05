@@ -161,6 +161,8 @@ export const uzl: Dict = {
     make: "O‘z tabriknomangizni yarating",
     missing: "Tabriknoma topilmadi",
     missingNote: "Ehtimol, havola to‘liq emas yoki tabriknomaga 90 kundan oshgan.",
+    pageMissing: "Sahifa topilmadi",
+    pageMissingNote: "Saytda bunday sahifa yo‘q. Manzilni tekshiring.",
   },
   share: {
     titleTail: "Yangi yilingiz muborak!",

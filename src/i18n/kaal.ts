@@ -164,6 +164,8 @@ export const kaal: Dict = {
     // TODO: проверить носителем
     missing: "Ashıqxat tabılmadı",
     missingNote: "Múmkin, silteme tolıq emes yamasa ashıqxatqa 90 kúnnen asqan.",
+    pageMissing: "Bet tabılmadı", // TODO: проверить носителем
+    pageMissingNote: "Saytta bunday bet joq. Siltemeni tekseriń.", // TODO: проверить носителем
   },
   share: {
     titleTail: "Jańa jılıńız qutlı bolsın!",
