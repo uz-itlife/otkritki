@@ -27,6 +27,7 @@ export interface CardState {
   titleSize: number;
   titleColor: string;
   outline: string;
+  /** none, white, gold, flakes, garland, ramhorn, stitch, geo. */
   frame: string;
   layout: "row" | "col";
   deskBg: string;
@@ -44,15 +45,21 @@ export interface CardState {
   dlWhat: string;
   /** Print the site address on the back, the sheet, the spread and the video. */
   siteMark: boolean;
+  /** Back template id from BACKS; unknown values render "classic". */
+  back: string;
 }
 
 export interface Lang { id: string; label: string; items: string[] }
 export interface Hand { f: string; n: string; s: number; w: number }
+/** Back template: id, Russian name, ink applied when it is picked. */
+export interface Back { id: string; n: string; ink?: string }
 export interface Stamp { n: string; bg: string; m: string; v: string }
 
 export const LANGS: Lang[];
 export const HANDS: Hand[];
 export const INKS: [string, string][];
+export const NIGHT_INKS: [string, string][];
+export const BACKS: Back[];
 export const TCOLORS: [string, string][];
 export const TONES: Record<string, string>;
 export const STAMPS: Stamp[];
@@ -81,5 +88,7 @@ export const render: {
   notebook(st: Partial<CardState>, img?: Img): HTMLCanvasElement[];
   spread(st: Partial<CardState>, img?: Img): HTMLCanvasElement;
   desk(st: Partial<CardState>, W: number, H: number): HTMLCanvasElement;
+  /** Draw a back template, scaled down, into the canvas. */
+  backThumb(st: Partial<CardState>, canvas: HTMLCanvasElement, id: string): void;
   stampThumb(st: Partial<CardState>, canvas: HTMLCanvasElement, idx: number): void;
 };

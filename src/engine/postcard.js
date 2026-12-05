@@ -1,4 +1,7 @@
 import { SITE_URL } from "../lib/site";
+import { BACK_RENDER, BACKS } from "./backs";
+import { ORN_FRAMES, frontBand, ornFrontFrame } from "./ornaments";
+export { BACKS, NIGHT_INKS } from "./backs";
 // Canvas engine for the postcards. Ported from the single-file prototype.
 // Every render function reads the module-level state S / IMG; call through `withState`.
 /* eslint-disable */
@@ -86,7 +89,7 @@ export const DEFAULTS = {tab:"back", preset:"ru:0", text:LANGS[0].items[0], sign
   to:"Азамат и Аксунгуль", addr:"", zip:"", stamp:0, stampLabel:"ПОЧТА", postmark:true, pmDate:"31.12.1987",
   scene:"forest", src:"scene", picCat:"drawn", orient:"auto", title:"С Новым годом!", titleFont:"Marck Script", titlePos:"top", titleArc:"line", titleSize:110, titleColor:"#d23a63", outline:"white", frame:"none",
   layout:"row", deskBg:"wood", nbTitle:"Қутлықлау", nbDate:"31 декабрь", nbRule:"grid",
-  tone:"ivory", grain:35, aging:35, worn:false, font:"Bad Script", hand:100, ink:"#2747b8", seed:7, dlWhat:"back", siteMark:true};
+  tone:"ivory", grain:35, aging:35, worn:false, font:"Bad Script", hand:100, ink:"#2747b8", seed:7, dlWhat:"back", siteMark:true, back:"classic"};
 let S = {...DEFAULTS};
 let IMG = null;
 
@@ -224,8 +227,8 @@ export function drawStamp(x,idx,X,Y,w,h,label,holeColor){
   x.font=`700 ${iw*.15}px "PT Sans"`; x.fillText(st.v,bx+iw*.1,by+ih*.11); x.font=`${iw*.07}px "PT Sans"`; x.fillText("коп",bx+iw*.1,by+ih*.155);
   x.restore();
 }
-function postmark(x,cx,cy,date,rng){
-  const c=mk(520,200), p=c.getContext("2d"); const col="#2c2f5a";
+function postmark(x,cx,cy,date,rng,col="#2c2f5a"){
+  const c=mk(520,200), p=c.getContext("2d");
   p.translate(400,100); p.strokeStyle=col; p.fillStyle=col; p.lineWidth=3;
   p.beginPath(); p.arc(0,0,64,0,7); p.stroke(); p.lineWidth=2; p.beginPath(); p.arc(0,0,44,0,7); p.stroke();
   p.font='700 13px "PT Sans", sans-serif'; p.textAlign="center"; const txt="НОВОГОДНЯЯ ПОЧТА"; const span=Math.PI*.95;
@@ -253,10 +256,13 @@ function digit(x,d,X,Y,w,h,rng,color){ x.save(); x.strokeStyle=color; x.lineWidt
 /* ================= back ================= */
 const backImprint=()=>S.siteMark?`© Новогодняя почта · ${SITE_URL}`:"© Новогодняя почта, 1987.  Т. 12 млн.  Ц. 5 к.";
 /* Where the vertical imprint sits on the back (canvas px), for a clickable link in the PDF. */
-function backLinkSpot(){ if(!S.siteMark) return null; const m=mk(10,10).getContext("2d"); m.font='14px "PT Serif", serif'; const w=m.measureText(backImprint()).width; return {x:686,y:880-w,w:18,h:w}; }
+function backLinkSpot(){ if(!S.siteMark||backId()!=="classic") return null; const m=mk(10,10).getContext("2d"); m.font='14px "PT Serif", serif'; const w=m.measureText(backImprint()).width; return {x:686,y:880-w,w:18,h:w}; }
 /* Small site address in a corner, drawn last so aging doesn't hide it. */
 function siteCorner(x,W,H,size,color,alpha){ if(!S.siteMark) return; x.save(); x.globalAlpha=alpha; x.fillStyle=color; x.font=`${size}px "PT Sans", sans-serif`; x.textAlign="right"; x.textBaseline="bottom"; x.fillText(SITE_URL,W-size,H-size*.6); x.restore(); }
-function renderBack(){
+const backId=()=>BACKS.some(b=>b.id===S.back)?S.back:"classic";
+const kit=()=>({S,mk,rngFrom,paper,age,wrap,handLine,handFont,heart,signLines,star,flake,drawStamp,postmark,tone,SITE_URL});
+function renderBack(){ const id=backId(); return id==="classic"?renderClassic():BACK_RENDER[id](kit()); }
+function renderClassic(){
   const W=1280,H=918,c=mk(W,H),x=c.getContext("2d"),rng=rngFrom(S.seed*31+hash(S.text+S.to));
   paper(x,W,H,rng);
   const PR="#2e2e2e"; x.fillStyle=PR; x.strokeStyle=PR;
@@ -378,6 +384,7 @@ function frame(x,W,H,rng){
         const gl=x.createRadialGradient(px,py+12,2,px,py+12,30); gl.addColorStop(0,c+"aa"); gl.addColorStop(1,c+"00"); x.fillStyle=gl; x.fillRect(px-30,py-18,60,60);
         x.fillStyle=c; x.beginPath(); x.ellipse(px,py+12,8,13,0,0,7); x.fill(); x.fillStyle="#444"; x.fillRect(px-5,py-2,10,6); } }
     x.restore(); }
+  else if(ORN_FRAMES.includes(f)) ornFrontFrame(kit(),f,x,W,H);
 }
 function titlePaint(x,box){
   const c=S.titleColor;
@@ -392,7 +399,7 @@ function drawTitle(x,W,H){
   const pos=S.titlePos, side=/left|right/.test(pos);
   const maxW=side?W*.55:W*.86;
   while(x.measureText(t).width>maxW && size>28){ size-=4; setF(); }
-  const tw=x.measureText(t).width, pad=(S.frame==="white"||S.frame==="gold"?70:40)+(S.frame==="garland"&&pos.startsWith("top")?60:0);
+  const tw=x.measureText(t).width, pad=(ORN_FRAMES.includes(S.frame)?frontBand(W,H)+30:S.frame==="white"||S.frame==="gold"?70:40)+(S.frame==="garland"&&pos.startsWith("top")?60:0);
   const cx=pos.endsWith("left")?pad+tw/2:pos.endsWith("right")?W-pad-tw/2:W/2;
   const cy=pos.startsWith("top")?pad+size*.85:pos.startsWith("bottom")?H-pad-size*.15:H/2+size*.3;
   const fill=titlePaint(x,{y0:cy-size,y1:cy+size*.2});
@@ -510,6 +517,7 @@ export const VIDEO_OUTRO=1.2;
 export function sanitize(state){
   const out={...DEFAULTS};
   if(state && typeof state==="object") for(const k in DEFAULTS) if(k in state && typeof state[k]===typeof DEFAULTS[k]) out[k]=state[k];
+  if(!BACKS.some(b=>b.id===out.back)) out.back="classic";
   return out;
 }
 function withState(state,image,fn){ S=sanitize(state); IMG=image||null; return fn(); }
@@ -529,5 +537,7 @@ export const render={
   notebook:(st,img)=>withState(st,img,renderNotebook),
   spread:(st,img)=>withState(st,img,()=>renderSpread(renderFront(),renderBack())),
   desk:(st,W,H)=>withState(st,null,()=>{ const c=mk(W,H); deskBg(c.getContext("2d"),W,H,rngFrom(S.seed*5+1)); return c; }),
+  /* Small preview of a back template, with its recommended ink. */
+  backThumb:(st,canvas,id)=>withState({...st,back:id,ink:BACKS.find(b=>b.id===id)?.ink||st.ink},null,()=>{ const x=canvas.getContext("2d"); x.drawImage(renderBack(),0,0,canvas.width,canvas.height); }),
   stampThumb:(st,canvas,idx)=>withState(st,null,()=>{ const x=canvas.getContext("2d"); x.clearRect(0,0,canvas.width,canvas.height); drawStamp(x,idx,8,8,canvas.width-16,canvas.height-16,S.stampLabel,null); })
 };

@@ -25,6 +25,11 @@ export const uzl: Dict = {
       heart: "Yurakcha",
       prefixes: ru.editor.greeting.prefixes,
     },
+    backs: {
+      legend: "Orqa tomon bezagi",
+      aria: "Orqa tomon: ",
+      names: { classic: "Sovet klassikasi", card60: "60-yillar pochta kartochkasi", minimal: "Minimalizm", garland: "Archa girlyandasi", ornament: "Sharqona naqsh", night: "Bayram kechasi", letter: "Manzilsiz maktub", kraft: "Kraft «Avia»", ramhorn: "Қошқар мүйиз", stitch: "Kashta", geo: "Qora naqsh" } as Record<string, string>,
+    },
     address: {
       legend: "Manzil va marka",
       to: "Kimga",
@@ -38,6 +43,7 @@ export const uzl: Dict = {
       stampLabels: ru.editor.address.stampLabels,
       postmark: "Shtamp",
       pmDate: "Shtampdagi sana",
+      noAddr: "Bu shablonda manzil yo‘q",
     },
     front: {
       legend: "Old tomoni",
@@ -63,7 +69,7 @@ export const uzl: Dict = {
       titleSize: "Yozuv o‘lchami",
       titleColor: "Yozuv rangi",
       frame: "Ramka",
-      frameOpts: [["none", "Ramkasiz"], ["white", "Oq hoshiya"], ["gold", "Tilla rang"], ["flakes", "Burchaklarda qor parchalari"], ["garland", "Girlyanda"]] as Opt[],
+      frameOpts: [["none", "Ramkasiz"], ["white", "Oq hoshiya"], ["gold", "Tilla rang"], ["flakes", "Burchaklarda qor parchalari"], ["garland", "Girlyanda"], ["ramhorn", "Қошқар мүйиз"], ["stitch", "Kashta"], ["geo", "Qora naqsh"]] as Opt[],
     },
     spread: {
       legend: "Yoyma va video",
@@ -97,7 +103,7 @@ export const uzl: Dict = {
     },
     names: {
       hands: { "Bad Script": "Maktab", "Marck Script": "Qiya", Caveat: "Tez", Neucha: "Bosma harflar", Pangolin: "Bolalarcha", "Amatic SC": "Ingichka", "Great Vibes": "Monogramma", Comforter: "Erkin chiziq", "Shantell Sans": "Flomaster", Kurale: "Tartibli" },
-      inks: { "#2747b8": "Ko‘k", "#4b3aa8": "Binafsha", "#22252b": "Qora", "#b3262b": "Qizil", "#1f6b4a": "Yashil", "#127a8a": "Feruza", "#6b4226": "Sepiya", "#a8842a": "Tilla" },
+      inks: { "#2747b8": "Ko‘k", "#4b3aa8": "Binafsha", "#22252b": "Qora", "#b3262b": "Qizil", "#1f6b4a": "Yashil", "#127a8a": "Feruza", "#6b4226": "Sepiya", "#a8842a": "Tilla", "#f3e7c4": "Och", "#ffffff": "Oq" },
       tcolors: { "#d23a63": "Malina", "#c62828": "Qizil", gold: "Tilla", silver: "Kumush", "#2e86c9": "Havorang", "#1f4e9e": "Ko‘k", "#2f6b3f": "Archa yashil", "#6a3fa0": "Binafsha", "#e8711a": "Mandarin", "#ffffff": "Oq" },
       stamps: ["Archa", "Qor parchasi", "Qor odam", "Soat", "Archa o‘yinchog‘i", "Sovg‘a", "Yulduz", "Oy", "Qo‘ng‘iroq", "Sham"],
     },
@@ -169,7 +175,7 @@ export const uzl: Dict = {
     toc: "Mundarija",
     make: "Tabriknoma yaratish",
     sections: [
-      { id: "make", h: "Tabriknomani qanday yaratish mumkin", body: ["Tabriknoma xuddi haqiqiy pochta tabriknomasidek: old tomonida rasm, orqa tomonida qo‘lda yozilgan tabrigingiz, marka va manzil. Hammasi brauzerda qilinadi, ro‘yxatdan o‘tish shart emas.", { ol: ["**Old tomoni.** «Chizilgan», «Sovet davri», «Zamonaviy» yoki «2027-yil» to‘plamlaridan rasm tanlang. O‘z rasmingizni ham yuklashingiz mumkin: «O‘zingizniki» bo‘limi. Rasm vertikal bo‘lsa, tabriknoma ham o‘zi vertikal bo‘ladi. Pastroqda yozuvni, uning shriftini, rangini, joyini va ramkasini o‘zgartirish mumkin. Rasmda allaqachon yozuv bo‘lsa, «Yozuv» maydonini bo‘sh qoldirsa bo‘ladi.", "**Orqa tomoni.** «Tabrik matnini tanlang» ro‘yxatida rus, o‘zbek va qoraqalpoq tillarida tayyor she’rlar va tilaklar bor. O‘z matningizni ham yozishingiz mumkin. «Imzo (kimdan)», «Kimga» va «Qayerga» maydonlarini, indeksni to‘ldiring, marka va shtampni tanlang.", "**Qo‘lyozma va qog‘oz.** Qo‘lyozma va siyoh rangini tanlang. «Qaytadan yozish» tugmasi qo‘lyozmani biroz o‘zgartiradi, go‘yo siz yana bir marta yozgandek. «Qog‘oz» bo‘limida tabriknomani eskirtirish mumkin.", "**To‘liq.** Bu yerda ikkala tomon ko‘rinadi. Tabriknomani bosing, u ag‘dariladi.", "**Yuboring yoki yuklab oling.**"] }] },
+      { id: "make", h: "Tabriknomani qanday yaratish mumkin", body: ["Tabriknoma xuddi haqiqiy pochta tabriknomasidek: old tomonida rasm, orqa tomonida qo‘lda yozilgan tabrigingiz, marka va manzil. Hammasi brauzerda qilinadi, ro‘yxatdan o‘tish shart emas.", { ol: ["**Old tomoni.** «Chizilgan», «Sovet davri», «Zamonaviy» yoki «2027-yil» to‘plamlaridan rasm tanlang. O‘z rasmingizni ham yuklashingiz mumkin: «O‘zingizniki» bo‘limi. Rasm vertikal bo‘lsa, tabriknoma ham o‘zi vertikal bo‘ladi. Pastroqda yozuvni, uning shriftini, rangini, joyini va ramkasini o‘zgartirish mumkin. Rasmda allaqachon yozuv bo‘lsa, «Yozuv» maydonini bo‘sh qoldirsa bo‘ladi.", "**Orqa tomoni.** Orqa tomon bezagini tanlang: sovet klassikasi, 60-yillar pochta kartochkasi, archa girlyandasi, sharqona naqshlar va boshqalar. «Tabrik matnini tanlang» ro‘yxatida rus, o‘zbek va qoraqalpoq tillarida tayyor she’rlar va tilaklar bor. O‘z matningizni ham yozishingiz mumkin. «Imzo (kimdan)», «Kimga» va «Qayerga» maydonlarini, indeksni to‘ldiring, marka va shtampni tanlang.", "**Qo‘lyozma va qog‘oz.** Qo‘lyozma va siyoh rangini tanlang. «Qaytadan yozish» tugmasi qo‘lyozmani biroz o‘zgartiradi, go‘yo siz yana bir marta yozgandek. «Qog‘oz» bo‘limida tabriknomani eskirtirish mumkin.", "**To‘liq.** Bu yerda ikkala tomon ko‘rinadi. Tabriknomani bosing, u ag‘dariladi.", "**Yuboring yoki yuklab oling.**"] }] },
       { id: "send", h: "Tabriknomani qanday yuborish mumkin", body: [["**«Yuborish»** (telefonda). «Ulashish» menyusi ochiladi. Telegram, WhatsApp yoki boshqa ilovani tanlang, tabriknoma oddiy surat bo‘lib ketadi.", "**«Havolani olish».** Sayt tabriknomani saqlaydi va qisqa havola beradi. Qabul qiluvchi uni ochib, tabriknomani ag‘dara oladi. Havola 90 kun ishlaydi. Havolasi bor har kim tabriknomani ko‘ra oladi.", "**«Yuklab olish».** Fayl telefon yoki kompyuterga saqlanadi."], "**Telegram uchun muhim.** Yuklab olingan faylni yuborayotganda uni surat sifatida yuboring: qisqich → «Galereya». «Fayl» bandini tanlamang, aks holda rasm ostida fayl nomi yozilgan izoh chiqadi."] },
       { id: "format", h: "Qaysi formatni tanlash kerak", body: [["**JPG** — messenjerlarga yuborish uchun, fayl kichik.", "**PNG** — eng yaxshi sifat, fayl kattaroq.", "**JFIF** — JPG bilan bir xil, faqat kengaytmasi boshqa. Dastur yoki sayt shuni so‘rasa, tanlang.", "**PDF** — chop etish uchun. Har bir tomon haqiqiy tabriknoma o‘lchamidagi (148 × 105 mm) alohida sahifada.", "**Video** — tabriknoma yog‘ayotgan qor ostida ag‘dariladi, taxminan 8 soniya. Storislar va messenjerlar uchun qulay."], "**Nimani yuklab olish:**", ["**Old tomoni** yoki **Orqa tomoni** — bitta tomon.", "**Ikki tomoni** — ikkita fayl.", "**Yoyma** — ikkala tomon bitta rasmda yonma-yon.", "**Varaq** — tabrik daftar varag‘ida."]] },
       { id: "print", h: "Qanday chop etish mumkin", body: ["«Ikki tomoni» PDF faylini yuklab oling va qalin qog‘ozga ikki tomonlama chop eting. Avval bitta varaqda sinab ko‘ring: turli printerlarda varaqni ag‘darish turlicha sozlanadi."] },

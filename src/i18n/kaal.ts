@@ -25,6 +25,11 @@ export const kaal: Dict = {
       heart: "Júrekshe",
       prefixes: ru.editor.greeting.prefixes,
     },
+    backs: {
+      legend: "Arqa tárepiniń bezegi", // TODO: проверить носителем
+      aria: "Arqa tárep: ", // TODO: проверить носителем
+      names: { classic: "Sovet klassikası", card60: "60-jıllardıń pochta kartochkası", minimal: "Minimalizm", garland: "Archa girlyandası", ornament: "Shıǵıs naǵısı", night: "Bayram túni", letter: "Mánzilsiz xat", kraft: "Kraft «Avia»", ramhorn: "Қошқар мүйиз", stitch: "Keste", geo: "Qara naǵıs" } as Record<string, string>, // TODO: проверить носителем
+    },
     address: {
       legend: "Mánzil hám marka",
       to: "Kimge",
@@ -38,6 +43,7 @@ export const kaal: Dict = {
       stampLabels: ru.editor.address.stampLabels,
       postmark: "Shtamp",
       pmDate: "Shtamptaǵı sáne",
+      noAddr: "Bul úlgide mánzil joq", // TODO: проверить носителем
     },
     front: {
       legend: "Aldı tárepi",
@@ -63,7 +69,7 @@ export const kaal: Dict = {
       titleSize: "Jazıw ólshemi",
       titleColor: "Jazıw reńi",
       frame: "Ramka",
-      frameOpts: [["none", "Ramkasız"], ["white", "Aq jiyek"], ["gold", "Altın reń"], ["flakes", "Múyeshlerde qar ushqınları"], ["garland", "Girlyanda"]] as Opt[],
+      frameOpts: [["none", "Ramkasız"], ["white", "Aq jiyek"], ["gold", "Altın reń"], ["flakes", "Múyeshlerde qar ushqınları"], ["garland", "Girlyanda"], ["ramhorn", "Қошқар мүйиз"], ["stitch", "Keste"], ["geo", "Qara naǵıs"]] as Opt[], // TODO: проверить носителем
     },
     spread: {
       legend: "Jayma hám video",
@@ -97,7 +103,7 @@ export const kaal: Dict = {
     },
     names: {
       hands: { "Bad Script": "Mektep", "Marck Script": "Qıya", Caveat: "Tez", Neucha: "Baspa háripler", Pangolin: "Balalarsha", "Amatic SC": "Jińishke", "Great Vibes": "Monogramma", Comforter: "Erkin sızıq", "Shantell Sans": "Flomaster", Kurale: "Tártipli" },
-      inks: { "#2747b8": "Kók", "#4b3aa8": "Fiolet", "#22252b": "Qara", "#b3262b": "Qızıl", "#1f6b4a": "Jasıl", "#127a8a": "Pirúza", "#6b4226": "Sepiya", "#a8842a": "Altın" },
+      inks: { "#2747b8": "Kók", "#4b3aa8": "Fiolet", "#22252b": "Qara", "#b3262b": "Qızıl", "#1f6b4a": "Jasıl", "#127a8a": "Pirúza", "#6b4226": "Sepiya", "#a8842a": "Altın", "#f3e7c4": "Aqshıl", "#ffffff": "Aq" }, // TODO: проверить носителем
       tcolors: { "#d23a63": "Malina", "#c62828": "Qızıl", gold: "Altın", silver: "Gúmis", "#2e86c9": "Kógildir", "#1f4e9e": "Kók", "#2f6b3f": "Arsha jasıl", "#6a3fa0": "Fiolet", "#e8711a": "Mandarin", "#ffffff": "Aq" },
       stamps: ["Arsha", "Qar ushqını", "Qar adam", "Saat", "Arsha oyınshıǵı", "Sıylıq", "Juldız", "Ay", "Qońıraw", "Sham"],
     },
@@ -174,7 +180,7 @@ export const kaal: Dict = {
     toc: "Mazmunı",
     make: "Ashıqxat jasaw",
     sections: [
-      { id: "make", h: "Ashıqxattı qalay jasaw kerek", body: ["Ashıqxat haqıyqıy pochta ashıqxatı sıyaqlı: aldında súwret, arqasında qolıńız benen jazılǵan qutlıqlawıńız, marka hám mánzil. Hámmesi brauzerde islenedi, dizimnen ótiw kerek emes.", { ol: ["**Aldı tárepi.** «Sızılǵan», «Sovet dáwiri», «Zamanagóy» yamasa «2027-jıl» toplamlarınan súwret saylań. Óz súwretińizdi de júklewińizge boladı: «Ózińizdiki» bólimi. Súwret tik bolsa, ashıqxat ta ózi tik boladı. Tómende jazıwdı, onıń shriftin, reńin, ornın hám ramkasın ózgertiwge boladı. Súwrette jazıw aldınnan bar bolsa, «Jazıw» maydanın bos qaldırıwǵa boladı.", "**Arqa tárepi.** «Qutlıqlaw tekstin saylań» diziminde orıs, ózbek hám qaraqalpaq tillerinde tayın qosıqlar hám tilekler bar. Óz tekstińizdi de jazıwıńızǵa boladı. «Qoltańba (kimnen)», «Kimge» hám «Qayaqqa» maydanların, indeksti toltırıń, marka hám shtamp saylań.", "**Qoljazba hám qaǵaz.** Qoljazba hám siya reńin saylań. «Qaytadan jazıw» túymesi qoljazbanı azmaz ózgertedi, siz jáne bir ret jazǵanday. «Qaǵaz» bóliminde ashıqxattı eskirtiwge boladı.", "**Tolıq.** Bul jerde eki tárepi de kórinedi. Ashıqxattı basıń, ol awdarıladı.", "**Jiberiń yamasa júklep alıń.**"] }] },
+      { id: "make", h: "Ashıqxattı qalay jasaw kerek", body: ["Ashıqxat haqıyqıy pochta ashıqxatı sıyaqlı: aldında súwret, arqasında qolıńız benen jazılǵan qutlıqlawıńız, marka hám mánzil. Hámmesi brauzerde islenedi, dizimnen ótiw kerek emes.", { ol: ["**Aldı tárepi.** «Sızılǵan», «Sovet dáwiri», «Zamanagóy» yamasa «2027-jıl» toplamlarınan súwret saylań. Óz súwretińizdi de júklewińizge boladı: «Ózińizdiki» bólimi. Súwret tik bolsa, ashıqxat ta ózi tik boladı. Tómende jazıwdı, onıń shriftin, reńin, ornın hám ramkasın ózgertiwge boladı. Súwrette jazıw aldınnan bar bolsa, «Jazıw» maydanın bos qaldırıwǵa boladı.", "**Arqa tárepi.** Arqa tárepiniń bezegin saylań: sovet klassikası, 60-jıllardıń pochta kartochkası, archa girlyandası, shıǵıs naǵısları hám basqalar. «Qutlıqlaw tekstin saylań» diziminde orıs, ózbek hám qaraqalpaq tillerinde tayın qosıqlar hám tilekler bar. Óz tekstińizdi de jazıwıńızǵa boladı. «Qoltańba (kimnen)», «Kimge» hám «Qayaqqa» maydanların, indeksti toltırıń, marka hám shtamp saylań.", "**Qoljazba hám qaǵaz.** Qoljazba hám siya reńin saylań. «Qaytadan jazıw» túymesi qoljazbanı azmaz ózgertedi, siz jáne bir ret jazǵanday. «Qaǵaz» bóliminde ashıqxattı eskirtiwge boladı.", "**Tolıq.** Bul jerde eki tárepi de kórinedi. Ashıqxattı basıń, ol awdarıladı.", "**Jiberiń yamasa júklep alıń.**"] }] }, // TODO: проверить носителем
       { id: "send", h: "Ashıqxattı qalay jiberiw kerek", body: [["**«Jiberiw»** (telefonda). «Bólisiw» menyusı ashıladı. Telegram, WhatsApp yamasa basqa qosımshanı saylań, ashıqxat ápiwayı súwret bolıp ketedi.", "**«Silteme alıw».** Sayt ashıqxattı saqlaydı hám qısqa silteme beredi. Alıwshı onı ashıp, ashıqxattı awdara aladı. Silteme 90 kún isleydi. Siltemesi bar hárkim ashıqxattı kóre aladı.", "**«Júklep alıw».** Fayl telefonǵa yamasa kompyuterge saqlanadı."], "**Telegram ushın áhmiyetli.** Júklep alınǵan fayldı jibergende, onı súwret sıpatında jiberiń: qısqısh → «Galereya». «Fayl» bántin saylamań, bolmasa súwrettiń astında fayl atı jazılǵan jazıw shıǵadı."] },
       { id: "format", h: "Qaysı formattı saylaw kerek", body: [["**JPG** — messenjerlerge jiberiw ushın, fayl kishi.", "**PNG** — eń jaqsı sapa, fayl úlkenirek.", "**JFIF** — JPG penen birdey, tek keńeytpesi basqa. Programma yamasa sayt sorasa, sonı saylań.", "**PDF** — baspaǵa shıǵarıw ushın. Hár tárep haqıyqıy ashıqxat ólshemindegi (148 × 105 mm) bólek bette.", "**Video** — ashıqxat jawıp atırǵan qar astında awdarıladı, shama menen 8 sekund. Storis hám messenjerler ushın qolaylı."], "**Neni júklep alıw:**", ["**Aldı tárepi** yamasa **Arqa tárepi** — bir tárep.", "**Eki tárepi** — eki fayl.", "**Jayma** — eki tárep bir súwrette qatar.", "**Paraq** — qutlıqlaw dápter paraǵında."]] },
       { id: "print", h: "Qalay baspaǵa shıǵarıw kerek", body: ["«Eki tárepi» PDF faylın júklep alıń hám qalıń qaǵazǵa eki tárepleme basıp shıǵarıń. Aldın bir paraqta sınap kóriń: hár qıylı printerlerde paraqtı awdarıw hár qıylı sazlanadı."] },
