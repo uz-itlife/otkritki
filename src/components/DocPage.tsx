@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, type ReactNode } from "react";
 import { goal } from "@/lib/metrika";
-import { LangSwitch, useT } from "@/i18n";
+import { useT } from "@/i18n";
+import { SiteHeader } from "./SiteHeader";
 import type { Block } from "@/i18n/ru";
 
 /* The privacy text's date: change it together with the text. */
@@ -29,13 +30,9 @@ function Body({ blocks }: { blocks: readonly Block[] }) {
 }
 
 function Shell({ title, children }: { title: string; children: ReactNode }) {
-  const T = useT();
   return (
     <div className="wrap">
-      <header>
-        <h1><Link href="/">{T.editor.title}</Link></h1>
-        <LangSwitch />
-      </header>
+      <SiteHeader />
       <article className="doc">
         <h2>{title}</h2>
         {children}

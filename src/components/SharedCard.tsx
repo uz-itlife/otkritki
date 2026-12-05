@@ -7,7 +7,8 @@ import { decodeCard } from "@/lib/share";
 import { imageFor } from "@/lib/cards";
 import { useFontsReady } from "@/hooks/useFontsReady";
 import { FlipCard } from "@/components/FlipCard";
-import { LangSwitch, useT } from "@/i18n";
+import { SiteHeader } from "@/components/SiteHeader";
+import { useT } from "@/i18n";
 
 type Got = { st: CardState; img: HTMLImageElement | null };
 type Drawn = { front: string; back: string; port: boolean };
@@ -54,11 +55,7 @@ export default function SharedCard() {
   const broken = got === null;
   return (
     <div className="wrap">
-      <header>
-        <h1><Link href="/">{T.editor.title}</Link></h1>
-        <LangSwitch />
-        <p>{T.shared.title}</p>
-      </header>
+      <SiteHeader lead={T.shared.title} />
       <section className="desk shared ym-hide-content">
         {broken ? (
           <p className="note warn" role="alert">{T.shared.broken}</p>
