@@ -151,6 +151,26 @@
       "file": "e36a14a9d05131ca644f14ee44386183.jpg",
       "name": "Ёлка со звездой",
       "text": false
+    },
+    {
+      "file": "yolka-pri-svechah.jpg",
+      "name": "Ёлка при свечах",
+      "text": false
+    },
+    {
+      "file": "zimnyaya-derevnya.jpg",
+      "name": "Зимняя деревня",
+      "text": false
+    },
+    {
+      "file": "yolka-u-kamina-vecherom.jpg",
+      "name": "Вечер у камина",
+      "text": false
+    },
+    {
+      "file": "tort-so-svechami.jpg",
+      "name": "Торт со свечами",
+      "text": true
     }
   ],
   "y2027": [
